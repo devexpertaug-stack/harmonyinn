@@ -274,8 +274,8 @@ function Pillars() {
     },
     {
       word: "Dine",
-      line: "Food is how we say welcome",
-      text: "Melting Pot cooks Indian, Oriental and Continental to order, with a music night every week.",
+      line: "Your Occasion, Our Celebration",
+      text: "Four beautiful halls, from small gathering to big celebration - for every moment that deserves to be remembered.",
       image: img.dining,
       primary: (
         <a href={contact.phoneHref} className={`btn btn-gold ${small}`}>
@@ -290,8 +290,8 @@ function Pillars() {
     },
     {
       word: "Celebrate",
-      line: "Occasions dressed for royalty",
-      text: "Four halls, from Bluebell for thirty to Royal Casa beneath gold drapes on the sixth floor.",
+      line: "A boardroom designed for success",
+      text: "A fully equipped conference room with modern amenities - perfect for meetings, presentations and corporate discussions.",
       image: img.banquet,
       primary: (
         <button onClick={() => openBooking("event")} className={`btn btn-gold ${small}`}>
