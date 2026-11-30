@@ -258,8 +258,8 @@ function Pillars() {
   }[] = [
     {
       word: "Stay",
-      line: "Your quiet residence in the city",
-      text: "Four room categories, from a twin room for the working traveller to a suite with its own salon.",
+      line: "Where comfort feels like home",
+      text: "Four elegant categories, from Deluxe to Suite - perfect for business stays and cherished family gatherings.",
       image: img.suite,
       primary: (
         <button onClick={() => openBooking("room")} className={`btn btn-gold ${small}`}>
