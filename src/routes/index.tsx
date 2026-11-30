@@ -192,9 +192,10 @@ function Intro() {
         </div>
         <h2 className="mt-4 text-4xl text-ink sm:text-5xl">A royal welcome in the heart of the city</h2>
         <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-ink/75">
-          Step in from Main Garh Road and the city falls quiet. Carved jaali glows overhead, marble
-          cools underfoot, and someone at the desk already knows your name. Since 2024 the house has
-          been fully renewed, with new rooms, the Melting Pot restaurant and four celebration halls.
+          Located in the heart of the city on Garh Road, Hotel Harmony Inn is where comfort meets hospitality. 
+
+We are a one-stop destination for all your needs - whether it's a relaxing stay, a business trip, a family celebration, or a delicious meal with your loved ones. At Harmony Inn, we believe true hospitality is about making you feel at home. From our warm welcome to our comfortable rooms, fine dining, and attentive service, every detail is designed to give you a memorable experience. 
+That is the promise of Harmony Inn. Come, experience the harmony of comfort, care and hospitality.
         </p>
         <p className="mt-5 text-sm text-ink/75">Carved stone, warm light, unhurried service.</p>
       </div>
