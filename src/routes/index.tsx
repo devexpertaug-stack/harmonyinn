@@ -192,9 +192,10 @@ function Intro() {
         </div>
         <h2 className="mt-4 text-4xl text-ink sm:text-5xl">A royal welcome in the heart of the city</h2>
         <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-ink/75">
-          Step in from Main Garh Road and the city falls quiet. Carved jaali glows overhead, marble
-          cools underfoot, and someone at the desk already knows your name. Since 2024 the house has
-          been fully renewed, with new rooms, the Melting Pot restaurant and four celebration halls.
+          Located in the heart of the city on Garh Road, Hotel Harmony Inn is where comfort meets hospitality. 
+
+We are a one-stop destination for all your needs - whether it's a relaxing stay, a business trip, a family celebration, or a delicious meal with your loved ones. At Harmony Inn, we believe true hospitality is about making you feel at home. From our warm welcome to our comfortable rooms, fine dining, and attentive service, every detail is designed to give you a memorable experience. 
+That is the promise of Harmony Inn. Come, experience the harmony of comfort, care and hospitality.
         </p>
         <p className="mt-5 text-sm text-ink/75">Carved stone, warm light, unhurried service.</p>
       </div>
@@ -258,8 +259,8 @@ function Pillars() {
   }[] = [
     {
       word: "Stay",
-      line: "Your quiet residence in the city",
-      text: "Four room categories, from a twin room for the working traveller to a suite with its own salon.",
+      line: "Where comfort feels like home",
+      text: "Four elegant categories, from Deluxe to Suite - perfect for business stays and cherished family gatherings.",
       image: img.suite,
       href: "/rooms",
       primary: (
@@ -275,8 +276,8 @@ function Pillars() {
     },
     {
       word: "Dine",
-      line: "Food is how we say welcome",
-      text: "Melting Pot cooks Indian, Oriental and Continental to order, with a music night every week.",
+      line: "Your Occasion, Our Celebration",
+      text: "Four beautiful halls, from small gathering to big celebration - for every moment that deserves to be remembered.",
       image: img.dining,
       href: "/dining",
       primary: (
@@ -292,8 +293,8 @@ function Pillars() {
     },
     {
       word: "Celebrate",
-      line: "Occasions dressed for royalty",
-      text: "Four halls, from Bluebell for thirty to Royal Casa beneath gold drapes on the sixth floor.",
+      line: "A boardroom designed for success",
+      text: "A fully equipped conference room with modern amenities - perfect for meetings, presentations and corporate discussions.",
       image: img.banquet,
       href: "/banquets",
       primary: (
