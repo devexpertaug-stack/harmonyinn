@@ -48,12 +48,39 @@ function Contact() {
         <div className={card} data-reveal>
           <Phone className="h-7 w-7 text-gold" strokeWidth={1} />
           <div className="eyebrow mt-5">Telephone</div>
-          <div className="mt-3 space-y-1">
-            {contact.phones.map((p) => (
-              <a key={p} href={`tel:${p.replace(/[^+\d]/g, "")}`} className={`${link} num`}>
-                {p}
-              </a>
-            ))}
+          <div className="mt-3 space-y-3">
+            <div>
+              <div className="text-[0.7rem] font-semibold uppercase tracking-wider text-gold">Rooms</div>
+              {contact.phones.rooms.map((p) => (
+                <a key={p} href={`tel:${p.replace(/[^+\d]/g, "")}`} className={`${link} num`}>
+                  {p}
+                </a>
+              ))}
+            </div>
+            <div>
+              <div className="text-[0.7rem] font-semibold uppercase tracking-wider text-gold">Banquet</div>
+              {contact.phones.banquet.map((p) => (
+                <a key={p} href={`tel:${p.replace(/[^+\d]/g, "")}`} className={`${link} num`}>
+                  {p}
+                </a>
+              ))}
+            </div>
+            <div>
+              <div className="text-[0.7rem] font-semibold uppercase tracking-wider text-gold">Restaurant</div>
+              {contact.phones.restaurant.map((p) => (
+                <a key={p} href={`tel:${p.replace(/[^+\d]/g, "")}`} className={`${link} num`}>
+                  {p}
+                </a>
+              ))}
+            </div>
+            <div>
+              <div className="text-[0.7rem] font-semibold uppercase tracking-wider text-gold">Bar</div>
+              {contact.phones.bar.map((p) => (
+                <a key={p} href={`tel:${p.replace(/[^+\d]/g, "")}`} className={`${link} num`}>
+                  {p}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
         <div className={card} data-reveal>
@@ -67,7 +94,7 @@ function Contact() {
               {contact.enquiryEmail}
             </a>
             <a href={contact.whatsapp} target="_blank" rel="noreferrer" className={`${link} num`}>
-              WhatsApp {contact.phones[0]}
+              WhatsApp {contact.phones.rooms[0]?.replace("+91-", "+91 ")}
             </a>
           </div>
         </div>

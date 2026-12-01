@@ -141,7 +141,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
               <p className="mt-8 text-sm text-muted-foreground">
                 Need us sooner?{" "}
                 <a href={contact.phoneHref} className="num font-semibold text-gold">
-                  {contact.phones[0]}
+                  {contact.phones.rooms[0]}
                 </a>
               </p>
               <button onClick={() => setOpen(false)} className="btn btn-ghost mt-10">

@@ -99,20 +99,12 @@ function Hero() {
 
   return (
     <section className="grain relative h-[85svh] min-h-[600px] overflow-hidden bg-ink text-ink-foreground sm:h-[100svh] sm:min-h-[680px]">
-      {/* On mobile show the portrait façade photo (not the landscape video which zooms badly).
-          On sm+ play the hero video. */}
-      <div className="absolute inset-0 sm:hidden">
-        <img
-          src={videos.hero.poster}
-          alt="Hotel Harmony Inn façade lit at dusk"
-          className="h-full w-full object-cover object-top"
-        />
-      </div>
-      <div className="absolute inset-0 hidden sm:block">
+      {/* Video plays on all screen sizes, with better framing on mobile */}
+      <div className="absolute inset-0">
         <BgVideo src={videos.hero.src} poster={videos.hero.poster} />
       </div>
       <div className="veil absolute inset-0" />
-      <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-72 sm:pb-60 md:pb-48">
+      <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-56 sm:pb-60 md:pb-48">
         <div className="animate-rise max-w-3xl">
           <div className="flex items-center gap-4">
             <span className="gold-rule !w-10" />

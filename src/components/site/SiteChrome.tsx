@@ -157,7 +157,7 @@ export function Header() {
               href={contact.phoneHref}
               className={`num hidden text-[0.8rem] font-medium xl:inline ${light ? "text-ink-foreground/90" : "text-ink/80"}`}
             >
-              {contact.phones[0]}
+              {contact.phones.rooms[0]}
             </a>
             <button
               onClick={() => openBooking("room")}
@@ -213,7 +213,7 @@ export function Header() {
               <div>
                 <div className="eyebrow !text-gold">Reservations</div>
                 <a href={contact.phoneHref} className="num mt-3 block text-2xl text-ink-foreground">
-                  {contact.phones[0]}
+                  {contact.phones.rooms[0]}
                 </a>
                 <a href={`mailto:${contact.email}`} className="mt-1 block hover:text-ink-foreground">
                   {contact.email}
@@ -245,7 +245,8 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 pt-20">
         <EmblemDivider className="text-gold" />
         <p className="mt-6 text-center font-display text-lg text-ink-foreground/75">
-          Royal hospitality on Main Garh Road, in the heart of Meerut
+          <span className="hidden md:inline">Royal hospitality on Main Garh Road, in the heart of Meerut</span>
+          <span className="md:hidden">Royal hospitality on Main Garh Road, Meerut</span>
         </p>
         <div className="mt-16 grid gap-12 md:grid-cols-[1fr_2.6fr_1.1fr]">
           <div className="md:border-r md:border-ink-foreground/10 md:pr-8">
@@ -315,11 +316,40 @@ export function Footer() {
               <a href={`mailto:${contact.email}`} className="block hover:text-ink-foreground">
                 {contact.email}
               </a>
-              {contact.phones.map((p) => (
-                <a key={p} href={`tel:${p.replace(/[^+\d]/g, "")}`} className="num block hover:text-ink-foreground">
-                  t: {p}
-                </a>
-              ))}
+            </div>
+            <div className="mt-5 space-y-3 text-[0.8rem] text-ink-foreground/70">
+              <div>
+                <div className="text-[0.65rem] uppercase tracking-wider text-gold">Rooms</div>
+                {contact.phones.rooms.map((p) => (
+                  <a key={p} href={`tel:${p.replace(/[^+\d]/g, "")}`} className="num block hover:text-ink-foreground">
+                    {p}
+                  </a>
+                ))}
+              </div>
+              <div>
+                <div className="text-[0.65rem] uppercase tracking-wider text-gold">Banquet</div>
+                {contact.phones.banquet.map((p) => (
+                  <a key={p} href={`tel:${p.replace(/[^+\d]/g, "")}`} className="num block hover:text-ink-foreground">
+                    {p}
+                  </a>
+                ))}
+              </div>
+              <div>
+                <div className="text-[0.65rem] uppercase tracking-wider text-gold">Restaurant</div>
+                {contact.phones.restaurant.map((p) => (
+                  <a key={p} href={`tel:${p.replace(/[^+\d]/g, "")}`} className="num block hover:text-ink-foreground">
+                    {p}
+                  </a>
+                ))}
+              </div>
+              <div>
+                <div className="text-[0.65rem] uppercase tracking-wider text-gold">Bar</div>
+                {contact.phones.bar.map((p) => (
+                  <a key={p} href={`tel:${p.replace(/[^+\d]/g, "")}`} className="num block hover:text-ink-foreground">
+                    {p}
+                  </a>
+                ))}
+              </div>
             </div>
             <Link to="/contact" className="btn btn-light mt-6 !py-2.5">
               Contact us

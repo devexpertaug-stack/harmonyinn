@@ -80,7 +80,12 @@ export const img = {
 
 export const contact = {
   address: "Opp. Nai Sadak, Main Garh Road, Meerut (U.P) – 250002",
-  phones: ["+91 93687 03112", "0121-4328222", "0121-4329222"],
+  phones: {
+    rooms: ["+91-9368703112", "+91-121-4328222", "+91-121-4329222"],
+    banquet: ["+91-9368703113", "+91-9368703122"],
+    restaurant: ["+91-9368703114", "+91-9368703125"],
+    bar: ["+91-9368703120", "+91-9368703126"],
+  },
   phoneHref: "tel:+919368703112",
   whatsapp: "https://api.whatsapp.com/send?phone=919368703113&text=Welcome%20Hotel%20Harmony%20Inn",
   email: "info@hotelharmonyinn.com",
