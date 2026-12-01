@@ -98,13 +98,13 @@ function Hero() {
   const input = "num mt-1 w-full min-w-0 bg-transparent text-[0.9rem] text-foreground outline-none sm:text-lg";
 
   return (
-    <section className="grain relative h-[85svh] min-h-[600px] overflow-hidden bg-ink text-ink-foreground sm:h-[100svh] sm:min-h-[680px]">
+    <section className="grain relative h-[75svh] min-h-[560px] overflow-hidden bg-ink text-ink-foreground sm:h-[100svh] sm:min-h-[680px]">
       {/* Video plays on all screen sizes, with better framing on mobile */}
       <div className="absolute inset-0">
         <BgVideo src={videos.hero.src} poster={videos.hero.poster} />
       </div>
       <div className="veil absolute inset-0" />
-      <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-56 sm:pb-60 md:pb-48">
+      <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-44 sm:pb-60 md:pb-48">
         <div className="animate-rise max-w-3xl">
           <div className="flex items-center gap-4">
             <span className="gold-rule !w-10" />
