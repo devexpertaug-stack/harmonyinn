@@ -374,7 +374,7 @@ export function BgVideo({ src, poster, className = "" }: { src: string; poster: 
   return (
     <video
       ref={ref}
-      className={`h-full w-full object-cover object-top sm:object-center ${className}`}
+      className={`h-full w-full object-cover object-[center_20%] sm:object-center ${className}`}
       poster={poster}
       autoPlay
       muted

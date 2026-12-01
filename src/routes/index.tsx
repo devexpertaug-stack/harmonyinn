@@ -98,7 +98,7 @@ function Hero() {
   const input = "num mt-1 w-full min-w-0 bg-transparent text-[0.9rem] text-foreground outline-none sm:text-lg";
 
   return (
-    <section className="grain relative h-[100svh] min-h-[680px] overflow-hidden bg-ink text-ink-foreground">
+    <section className="grain relative h-[85svh] min-h-[600px] overflow-hidden bg-ink text-ink-foreground sm:h-[100svh] sm:min-h-[680px]">
       {videos.hero.src ? (
         <div className="absolute inset-0">
           <BgVideo src={videos.hero.src} poster={videos.hero.poster} />
@@ -276,8 +276,8 @@ function Pillars() {
     },
     {
       word: "Dine",
-      line: "Your Occasion, Our Celebration",
-      text: "Four beautiful halls, from small gathering to big celebration - for every moment that deserves to be remembered.",
+      line: "Food is how we say welcome",
+      text: "Melting Pot cooks Indian, Oriental and Continental to order, with a live music night every week.",
       image: img.dining,
       href: "/dining",
       primary: (
@@ -293,8 +293,8 @@ function Pillars() {
     },
     {
       word: "Celebrate",
-      line: "A boardroom designed for success",
-      text: "A fully equipped conference room with modern amenities - perfect for meetings, presentations and corporate discussions.",
+      line: "Your Occasion, Our Celebration",
+      text: "Four beautiful halls, from small gathering to grand reception — for every moment that deserves to be remembered.",
       image: img.banquet,
       href: "/banquets",
       primary: (
@@ -459,15 +459,61 @@ function Trio() {
 /* --------------------------------- Reviews -------------------------------- */
 
 function Reviews() {
+  const [cur, setCur] = useState(0);
+  const n = testimonials.slice(0, 4).length;
+  const holdRef = useRef(false);
+
+  useEffect(() => {
+    const t = setInterval(() => {
+      if (!holdRef.current) setCur((c) => (c + 1) % n);
+    }, 5000);
+    return () => clearInterval(t);
+  }, [n]);
+
   return (
     <section className="bg-sand">
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
         <h2 className="text-center text-4xl text-ink sm:text-[2.6rem]" data-reveal>
           What Our Guests Say
         </h2>
-        <div className="no-scrollbar mt-14 grid snap-x snap-mandatory auto-cols-[80vw] grid-flow-col gap-6 overflow-x-auto sm:auto-cols-[42vw] md:grid md:auto-cols-auto md:grid-flow-row md:grid-cols-4 md:overflow-visible">
+
+        {/* Mobile: auto-sliding single card */}
+        <div
+          className="relative mt-14 overflow-hidden md:hidden"
+          onMouseEnter={() => (holdRef.current = true)}
+          onMouseLeave={() => (holdRef.current = false)}
+          onTouchStart={() => (holdRef.current = true)}
+          onTouchEnd={() => { holdRef.current = false; }}
+        >
+          {testimonials.slice(0, 4).map((t, i) => (
+            <figure
+              key={t.name}
+              className={`rounded-2xl border border-border bg-card p-6 transition-opacity duration-700 ${
+                i === cur ? "opacity-100" : "pointer-events-none absolute inset-0 opacity-0"
+              }`}
+            >
+              <blockquote className="text-[0.86rem] leading-[1.75] text-ink/85">{t.text}</blockquote>
+              <figcaption className="mt-5 text-[0.8rem] font-semibold text-ink">{t.name} | Guest review</figcaption>
+              <div className="mt-1.5 text-[0.7rem] tracking-[0.2em] text-gold">★★★★★</div>
+            </figure>
+          ))}
+          {/* Dots */}
+          <div className="mt-5 flex justify-center gap-2">
+            {testimonials.slice(0, 4).map((t, i) => (
+              <button
+                key={t.name}
+                aria-label={`Review ${i + 1}`}
+                onClick={() => { setCur(i); holdRef.current = true; }}
+                className={`h-1.5 rounded-full transition-all duration-300 ${i === cur ? "w-6 bg-gold" : "w-3 bg-border"}`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop: static grid */}
+        <div className="mt-14 hidden grid-cols-4 gap-6 md:grid">
           {testimonials.slice(0, 4).map((t) => (
-            <figure key={t.name} className="snap-start rounded-2xl border border-border bg-card p-6" data-reveal>
+            <figure key={t.name} className="rounded-2xl border border-border bg-card p-6" data-reveal>
               <blockquote className="text-[0.86rem] leading-[1.75] text-ink/85">{t.text}</blockquote>
               <figcaption className="mt-5 text-[0.8rem] font-semibold text-ink">{t.name} | Guest review</figcaption>
               <div className="mt-1.5 text-[0.7rem] tracking-[0.2em] text-gold">★★★★★</div>
@@ -547,7 +593,7 @@ function RailArrows({ rail, className = "" }: { rail: ReturnType<typeof useRail>
 }
 
 function ExploreCard({ s }: { s: (typeof spaces)[number] }) {
-  const cls = "group w-[78vw] shrink-0 snap-start sm:w-[22rem]";
+  const cls = "group w-[calc(100vw-3rem)] shrink-0 snap-start sm:w-[22rem]";
   const body = (
     <>
       <div className="img-zoom aspect-[4/5]">
