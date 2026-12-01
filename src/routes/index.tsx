@@ -104,7 +104,7 @@ function Hero() {
         <BgVideo src={videos.hero.src} poster={videos.hero.poster} />
       </div>
       <div className="veil absolute inset-0" />
-      <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-[22rem] sm:pb-60 md:pb-48">
+      <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-64 sm:pb-60 md:pb-48">
         <div className="animate-rise max-w-3xl">
           <div className="flex items-center gap-4">
             <span className="gold-rule !w-10" />
