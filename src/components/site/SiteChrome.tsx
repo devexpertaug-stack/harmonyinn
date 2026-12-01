@@ -284,17 +284,12 @@ export function Footer() {
             <div>
               <div className={col}>Celebrate</div>
               <div className="mt-4">
-                <Link to="/banquets" className={item}>Royal Casa</Link>
-              </div>
-              <div className={`${col} mt-8`}>Party Halls</div>
-              <div className="mt-4">
-                {venues
-                  .filter((v) => v.name !== "Royal Casa")
-                  .map((v) => (
-                    <Link key={v.name} to="/banquets" className={item}>
-                      {v.name}
-                    </Link>
-                  ))}
+                {venues.map((v) => (
+                  <Link key={v.name} to="/banquets" className={item}>
+                    {v.name}
+                  </Link>
+                ))}
+                <Link to="/banquets" hash="conference" className={item}>Conference Room</Link>
               </div>
             </div>
             <div>

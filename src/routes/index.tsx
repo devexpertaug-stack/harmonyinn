@@ -99,17 +99,18 @@ function Hero() {
 
   return (
     <section className="grain relative h-[85svh] min-h-[600px] overflow-hidden bg-ink text-ink-foreground sm:h-[100svh] sm:min-h-[680px]">
-      {videos.hero.src ? (
-        <div className="absolute inset-0">
-          <BgVideo src={videos.hero.src} poster={videos.hero.poster} />
-        </div>
-      ) : (
+      {/* On mobile show the portrait façade photo (not the landscape video which zooms badly).
+          On sm+ play the hero video. */}
+      <div className="absolute inset-0 sm:hidden">
         <img
           src={videos.hero.poster}
           alt="Hotel Harmony Inn façade lit at dusk"
-          className="animate-slowzoom absolute inset-0 h-full w-full object-cover"
+          className="h-full w-full object-cover object-top"
         />
-      )}
+      </div>
+      <div className="absolute inset-0 hidden sm:block">
+        <BgVideo src={videos.hero.src} poster={videos.hero.poster} />
+      </div>
       <div className="veil absolute inset-0" />
       <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-72 sm:pb-60 md:pb-48">
         <div className="animate-rise max-w-3xl">
@@ -593,7 +594,7 @@ function RailArrows({ rail, className = "" }: { rail: ReturnType<typeof useRail>
 }
 
 function ExploreCard({ s }: { s: (typeof spaces)[number] }) {
-  const cls = "group w-[calc(100vw-3rem)] shrink-0 snap-start sm:w-[22rem]";
+  const cls = "group w-[calc(100vw-2.5rem)] shrink-0 snap-start sm:w-[22rem]";
   const body = (
     <>
       <div className="img-zoom aspect-[4/5]">
@@ -628,7 +629,7 @@ function Explore() {
       <div
         ref={rail.ref}
         onScroll={rail.update}
-        className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-6 md:px-[max(1.5rem,calc((100vw-72rem)/2))]"
+        className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-4 [scroll-padding-left:1rem] md:gap-5 md:px-[max(1.5rem,calc((100vw-72rem)/2))] md:[scroll-padding-left:max(1.5rem,calc((100vw-72rem)/2))]"
       >
         {spaces.map((s) => (
           <ExploreCard key={s.name} s={s} />
