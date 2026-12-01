@@ -93,9 +93,9 @@ function Hero() {
     setCo(addDays(today(), 1));
   }, []);
 
-  const cell = "block border-r border-border px-4 py-4 text-left transition hover:bg-secondary sm:px-6 sm:py-5";
-  const label = "block text-[0.6rem] uppercase tracking-[0.3em] text-muted-foreground";
-  const input = "num mt-1 w-full min-w-0 bg-transparent text-base text-foreground outline-none sm:text-lg";
+  const cell = "block min-w-0 border-r border-border px-3 py-3.5 text-left transition hover:bg-secondary sm:px-6 sm:py-5";
+  const label = "block truncate text-[0.6rem] uppercase tracking-[0.25em] text-muted-foreground";
+  const input = "num mt-1 w-full min-w-0 bg-transparent text-[0.9rem] text-foreground outline-none sm:text-lg";
 
   return (
     <section className="grain relative h-[100svh] min-h-[680px] overflow-hidden bg-ink text-ink-foreground">
@@ -111,7 +111,7 @@ function Hero() {
         />
       )}
       <div className="veil absolute inset-0" />
-      <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-56 md:pb-48">
+      <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-72 sm:pb-60 md:pb-48">
         <div className="animate-rise max-w-3xl">
           <div className="flex items-center gap-4">
             <span className="gold-rule !w-10" />
@@ -252,6 +252,7 @@ function Pillars() {
     line: string;
     text: string;
     image: string;
+    href: string;
     primary: ReactNode;
     secondary: ReactNode;
   }[] = [
@@ -260,8 +261,9 @@ function Pillars() {
       line: "Your quiet residence in the city",
       text: "Four room categories, from a twin room for the working traveller to a suite with its own salon.",
       image: img.suite,
+      href: "/rooms",
       primary: (
-        <button onClick={() => openBooking("room")} className={`btn btn-gold ${small}`}>
+        <button onClick={(e) => { e.preventDefault(); openBooking("room"); }} className={`btn btn-gold ${small}`}>
           Book Your Stay
         </button>
       ),
@@ -276,8 +278,9 @@ function Pillars() {
       line: "Food is how we say welcome",
       text: "Melting Pot cooks Indian, Oriental and Continental to order, with a music night every week.",
       image: img.dining,
+      href: "/dining",
       primary: (
-        <a href={contact.phoneHref} className={`btn btn-gold ${small}`}>
+        <a href="tel:+919368703114" onClick={(e) => e.stopPropagation()} className={`btn btn-gold ${small}`}>
           Book Your Table
         </a>
       ),
@@ -292,8 +295,9 @@ function Pillars() {
       line: "Occasions dressed for royalty",
       text: "Four halls, from Bluebell for thirty to Royal Casa beneath gold drapes on the sixth floor.",
       image: img.banquet,
+      href: "/banquets",
       primary: (
-        <button onClick={() => openBooking("event")} className={`btn btn-gold ${small}`}>
+        <button onClick={(e) => { e.preventDefault(); openBooking("event"); }} className={`btn btn-gold ${small}`}>
           Plan Your Event
         </button>
       ),
@@ -308,8 +312,9 @@ function Pillars() {
       line: "A boardroom in the heart of Meerut",
       text: "A fully equipped conference room, catering from Melting Pot and rooms upstairs for delegates.",
       image: img.conference,
+      href: "/banquets#conference",
       primary: (
-        <button onClick={() => openBooking("event")} className={`btn btn-gold ${small}`}>
+        <button onClick={(e) => { e.preventDefault(); openBooking("event"); }} className={`btn btn-gold ${small}`}>
           Enquire Now
         </button>
       ),
@@ -323,21 +328,28 @@ function Pillars() {
 
   return (
     <section className="grid bg-ink text-ink-foreground sm:grid-cols-2 lg:grid-cols-4" aria-label="Stay, dine, celebrate and meet">
-      {panels.map((s) => (
-        <div key={s.word} className="img-zoom group relative flex min-h-[26rem] flex-col justify-end lg:min-h-[32rem]">
-          <img src={s.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/45 to-ink/15" />
-          <div className="relative p-7 sm:p-8">
-            <h3 className="font-display text-5xl">{s.word}</h3>
-            <p className="mt-2 font-display text-lg italic text-ink-foreground/90">{s.line}</p>
-            <p className="mt-3 text-[0.86rem] leading-relaxed text-ink-foreground/80">{s.text}</p>
-            <div className="mt-6 flex flex-wrap gap-2.5">
-              {s.primary}
-              {s.secondary}
+      {panels.map((s) => {
+        const inner = (
+          <div className="relative flex h-full min-h-[30rem] flex-col justify-end lg:min-h-[36rem]">
+            <img src={s.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/50 to-ink/15" />
+            <div className="relative p-7 sm:p-8">
+              <h3 className="font-display text-5xl">{s.word}</h3>
+              <p className="mt-2 font-display text-lg italic text-ink-foreground/90">{s.line}</p>
+              <p className="mt-3 text-[0.86rem] leading-relaxed text-ink-foreground/80">{s.text}</p>
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                {s.primary}
+                {s.secondary}
+              </div>
             </div>
           </div>
-        </div>
-      ))}
+        );
+        return (
+          <a key={s.word} href={s.href} className="group flex h-full flex-col cursor-pointer">
+            {inner}
+          </a>
+        );
+      })}
     </section>
   );
 }
@@ -452,9 +464,9 @@ function Reviews() {
         <h2 className="text-center text-4xl text-ink sm:text-[2.6rem]" data-reveal>
           What Our Guests Say
         </h2>
-        <div className="no-scrollbar -mx-6 mt-14 flex snap-x gap-8 overflow-x-auto px-6 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
+        <div className="no-scrollbar mt-14 grid snap-x snap-mandatory auto-cols-[80vw] grid-flow-col gap-6 overflow-x-auto sm:auto-cols-[42vw] md:grid md:auto-cols-auto md:grid-flow-row md:grid-cols-4 md:overflow-visible">
           {testimonials.slice(0, 4).map((t) => (
-            <figure key={t.name} className="w-[78vw] shrink-0 snap-start sm:w-[44vw] md:w-auto" data-reveal>
+            <figure key={t.name} className="snap-start rounded-2xl border border-border bg-card p-6" data-reveal>
               <blockquote className="text-[0.86rem] leading-[1.75] text-ink/85">{t.text}</blockquote>
               <figcaption className="mt-5 text-[0.8rem] font-semibold text-ink">{t.name} | Guest review</figcaption>
               <div className="mt-1.5 text-[0.7rem] tracking-[0.2em] text-gold">★★★★★</div>
@@ -470,28 +482,27 @@ function Reviews() {
 
 function Evenings() {
   return (
-    <section className="relative flex min-h-[90svh] items-center overflow-hidden bg-ink text-ink-foreground">
+    <section className="relative overflow-hidden bg-ink text-ink-foreground">
       <div className="absolute inset-0">
         <BgVideo src={videos.evenings.src} poster={videos.evenings.poster} />
       </div>
-      <div className="absolute inset-0 bg-ink/55" />
-      <div className="relative mx-auto w-full max-w-5xl px-6 py-24 text-center">
-        <div data-reveal>
-          <div className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-ink-foreground/85">After Dark</div>
-          <h2 className="mx-auto mt-4 max-w-md text-4xl leading-[1.15] sm:text-5xl">Evenings worth dressing up for</h2>
-          <p className="mx-auto mt-5 max-w-md text-[0.88rem] leading-relaxed text-ink-foreground/85">
-            Ladies Night and a candlelight Ghazal dinner on Tuesday, Retro Night on Thursday and Bollywood Night on Saturday, all at the Melting Pot restaurant.
-          </p>
-          <Link to="/dining" className="btn btn-gold mt-10">
+      <div className="absolute inset-0 bg-ink/60" />
+      <div className="relative mx-auto max-w-5xl px-6 py-20 md:py-24">
+        <div className="mb-10 max-w-sm" data-reveal>
+          <h2 className="text-4xl leading-[1.15] sm:text-5xl">Evenings worth dressing up for</h2>
+          <Link to="/dining" className="btn btn-gold mt-8">
             See the Programme
           </Link>
         </div>
-        <dl className="mt-20 grid grid-cols-2 gap-6 border-t border-ink-foreground/20 pt-8 text-left md:grid-cols-4" data-reveal>
+        <dl className="grid divide-y divide-ink-foreground/15 border-t border-ink-foreground/20" data-reveal>
           {weekly.map((w) => (
-            <div key={w.name}>
-              <dt className="text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-gold">{w.day}</dt>
-              <dd className="mt-1 font-display text-xl">{w.name}</dd>
-              <dd className="text-xs text-ink-foreground/65">{w.where}</dd>
+            <div key={w.name} className="grid grid-cols-[6rem_1fr] items-baseline gap-6 py-5 sm:grid-cols-[9rem_1fr_auto]">
+              <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-gold">{w.day}</dt>
+              <dd>
+                <span className="font-display text-2xl">{w.name}</span>
+                <p className="mt-0.5 text-[0.82rem] text-ink-foreground/65">{w.text}</p>
+              </dd>
+              <dd className="hidden text-[0.62rem] uppercase tracking-[0.22em] text-ink-foreground/50 sm:block">{w.where}</dd>
             </div>
           ))}
         </dl>
@@ -562,7 +573,7 @@ function ExploreCard({ s }: { s: (typeof spaces)[number] }) {
 function Explore() {
   const rail = useRail();
   return (
-    <section className="py-24 md:py-28">
+    <section className="py-20 md:py-24">
       <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-6 px-6" data-reveal>
         <h2 className="text-4xl text-ink sm:text-[2.6rem]">Explore Hotel Harmony Inn</h2>
         <RailArrows rail={rail} />
@@ -570,7 +581,7 @@ function Explore() {
       <div
         ref={rail.ref}
         onScroll={rail.update}
-        className="no-scrollbar rail mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth"
+        className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-6 md:px-[max(1.5rem,calc((100vw-72rem)/2))]"
       >
         {spaces.map((s) => (
           <ExploreCard key={s.name} s={s} />
@@ -584,45 +595,47 @@ function Offers() {
   const rail = useRail();
   const { openBooking } = useBooking();
   return (
-    <section className="border-t border-border/70 py-24 md:py-28">
-      <div className="grid gap-10 md:grid-cols-[calc(var(--gutter)+19rem)_1fr]">
-        <div className="gutter-l flex flex-col pr-6 md:pr-4" data-reveal>
-          <h2 className="text-4xl leading-[1.15] text-ink sm:text-[2.6rem]">Special Invitations and Offers</h2>
-          <p className="mt-5 text-[0.88rem] leading-relaxed text-ink/75">
-            Stay for less, linger for more. Our standing invitations help you slow down and make the
-            most of your time at Harmony Inn.
-          </p>
-          <Link to="/contact" className="btn btn-ghost mt-8 self-start !py-2.5">
-            Ask About Offers
-          </Link>
-          <RailArrows rail={rail} className="mt-auto hidden pt-12 md:flex" />
-        </div>
-        <div
-          ref={rail.ref}
-          onScroll={rail.update}
-          className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-6 [scroll-padding-inline:1.5rem] md:pl-0 md:[scroll-padding-inline:0]"
-        >
-          {offers.map((o) => (
-            <article key={o.title} className="flex w-[78vw] shrink-0 snap-start flex-col sm:w-[20rem]">
-              <h3 className="text-xl text-ink">{o.title}</h3>
-              <div className="img-zoom mt-4 aspect-square">
-                <img src={o.image} alt="" loading="lazy" className="h-full w-full object-cover" />
-              </div>
-              <p className="mt-5 flex-1 text-[0.86rem] leading-relaxed text-ink/75">{o.text}</p>
-              {"to" in o ? (
-                <Link to={o.to} className="btn btn-gold mt-6 self-start !px-5 !py-2.5">
-                  {o.cta}
-                </Link>
-              ) : (
-                <button
-                  onClick={() => openBooking(o.kind)}
-                  className="btn btn-gold mt-6 self-start !px-5 !py-2.5"
-                >
-                  {o.cta}
-                </button>
-              )}
-            </article>
-          ))}
+    <section className="border-t border-border/70 py-20 md:py-24">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="flex flex-wrap items-end justify-between gap-6 md:grid md:grid-cols-[minmax(0,20rem)_1fr]">
+          <div data-reveal>
+            <h2 className="text-4xl leading-[1.15] text-ink sm:text-[2.6rem]">Special Invitations and Offers</h2>
+            <p className="mt-5 text-[0.88rem] leading-relaxed text-ink/75">
+              Stay for less, linger for more. Our standing invitations help you slow down and make the
+              most of your time at Harmony Inn.
+            </p>
+            <Link to="/contact" className="btn btn-ghost mt-8 self-start !py-2.5">
+              Ask About Offers
+            </Link>
+            <RailArrows rail={rail} className="mt-8 hidden md:flex" />
+          </div>
+          <div
+            ref={rail.ref}
+            onScroll={rail.update}
+            className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth"
+          >
+            {offers.map((o) => (
+              <article key={o.title} className="flex w-[78vw] shrink-0 snap-start flex-col sm:w-[20rem]">
+                <h3 className="text-xl text-ink">{o.title}</h3>
+                <div className="img-zoom mt-4 aspect-square">
+                  <img src={o.image} alt="" loading="lazy" className="h-full w-full object-cover" />
+                </div>
+                <p className="mt-5 flex-1 text-[0.86rem] leading-relaxed text-ink/75">{o.text}</p>
+                {"to" in o ? (
+                  <Link to={o.to} className="btn btn-gold mt-6 self-start !px-5 !py-2.5">
+                    {o.cta}
+                  </Link>
+                ) : (
+                  <button
+                    onClick={() => openBooking(o.kind)}
+                    className="btn btn-gold mt-6 self-start !px-5 !py-2.5"
+                  >
+                    {o.cta}
+                  </button>
+                )}
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -57,12 +57,25 @@ export function EmblemDivider({ className = "" }: { className?: string }) {
 }
 
 function Logo({ light }: { light: boolean }) {
+  // If a logo PNG has been placed at /logo.png (transparent background), it is shown here.
+  // Otherwise fall back to the word-mark text.
   return (
-    <span className={`flex flex-col items-center leading-none ${light ? "text-ink-foreground" : "text-ink"}`}>
-      {/* pl equal to the tracking cancels the trailing letter-space so the word sits truly centred */}
-      <span className="whitespace-nowrap pl-[0.3em] font-display text-[0.8rem] tracking-[0.3em] min-[380px]:text-[0.88rem] sm:pl-[0.34em] sm:text-lg sm:tracking-[0.34em]">
-        HARMONY INN
-      </span>
+    <span className="flex flex-col items-center leading-none">
+      <img
+        src="/logo.png"
+        alt="Hotel Harmony Inn"
+        className={`h-10 w-auto sm:h-12 ${light ? "brightness-0 invert" : ""}`}
+        onError={(e) => {
+          // PNG not found — show text wordmark instead
+          const img = e.currentTarget;
+          const wrap = img.parentElement!;
+          img.style.display = "none";
+          const span = document.createElement("span");
+          span.className = `whitespace-nowrap pl-[0.3em] font-display text-[0.8rem] tracking-[0.3em] min-[380px]:text-[0.88rem] sm:pl-[0.34em] sm:text-lg sm:tracking-[0.34em] ${light ? "text-ink-foreground" : "text-ink"}`;
+          span.textContent = "HARMONY INN";
+          wrap.appendChild(span);
+        }}
+      />
     </span>
   );
 }
@@ -265,7 +278,7 @@ export function Footer() {
               <div className={`${col} mt-8`}>Dine</div>
               <div className="mt-4">
                 <Link to="/dining" className={item}>Melting Pot Restaurant</Link>
-                <Link to="/dining" className={item}>Weekly music nights</Link>
+                <Link to="/dining" className={item}>Barrel The Bar</Link>
               </div>
             </div>
             <div>
@@ -361,7 +374,7 @@ export function BgVideo({ src, poster, className = "" }: { src: string; poster: 
   return (
     <video
       ref={ref}
-      className={`h-full w-full object-cover ${className}`}
+      className={`h-full w-full object-cover object-top sm:object-center ${className}`}
       poster={poster}
       autoPlay
       muted

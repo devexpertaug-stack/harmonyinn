@@ -44,7 +44,7 @@ function Banquets() {
           <p className="mt-6 leading-relaxed text-ink/75">{lead!.text}</p>
           <p className="mt-5 text-[0.8rem] font-medium text-gold">{lead!.for.join(" · ")}</p>
           <button onClick={() => openBooking("event", lead!.name)} className="btn btn-gold mt-8">
-            Enquire for Royal Casa
+            Enquire for Royal Casa Banquet Hall
           </button>
         </div>
         <div className="grid grid-cols-6 gap-4" data-reveal>
@@ -75,8 +75,8 @@ function Banquets() {
               <h3 className="mt-3 text-4xl text-ink sm:text-5xl">{v.name}</h3>
               <p className="mt-5 leading-relaxed text-ink/75">{v.text}</p>
               <p className="mt-5 text-[0.8rem] font-medium text-gold">{v.for.join(" · ")}</p>
-              <button onClick={() => openBooking("event", v.name)} className="btn btn-ghost mt-8">
-                Enquire
+              <button onClick={() => openBooking("event", v.name)} className="btn btn-gold mt-8">
+                Enquire for {v.name}
               </button>
             </div>
           </article>
@@ -94,8 +94,7 @@ function Banquets() {
           <div className="eyebrow">Conference</div>
           <h2 className="mt-3 text-4xl text-ink md:text-5xl">A conference room, fully equipped.</h2>
           <p className="mt-6 leading-relaxed text-ink/75">
-            For board meetings, training days and product launches, with catering from Melting Pot
-            and rooms upstairs for out-of-town delegates.
+            A fully equipped conference room with modern amenities — perfect for meetings, presentations and corporate discussions.
           </p>
           <button onClick={() => openBooking("event")} className="btn btn-gold mt-8">
             Plan a Meeting
@@ -119,7 +118,7 @@ function Banquets() {
               <button onClick={() => openBooking("event")} className="btn btn-white">
                 Send an Enquiry
               </button>
-              <a href={contact.whatsapp} target="_blank" rel="noreferrer" className="btn btn-light">
+              <a href={`https://api.whatsapp.com/send?phone=919368703113&text=I'd like to enquire about an event at Hotel Harmony Inn`} target="_blank" rel="noreferrer" className="btn btn-light">
                 WhatsApp
               </a>
             </div>

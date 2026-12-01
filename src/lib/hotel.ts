@@ -82,7 +82,7 @@ export const contact = {
   address: "Opp. Nai Sadak, Main Garh Road, Meerut (U.P) – 250002",
   phones: ["+91 93687 03112", "0121-4328222", "0121-4329222"],
   phoneHref: "tel:+919368703112",
-  whatsapp: "https://api.whatsapp.com/send?phone=919368703112&text=Welcome%20Hotel%20Harmony%20Inn",
+  whatsapp: "https://api.whatsapp.com/send?phone=919368703113&text=Welcome%20Hotel%20Harmony%20Inn",
   email: "info@hotelharmonyinn.com",
   enquiryEmail: "enquiry@hotelharmonyinn.com",
   maps: "https://g.page/HotelHarmonyInn?share",
@@ -172,43 +172,42 @@ export const extraBed = 999;
 export const venues = [
   {
     name: "Royal Casa",
-    capacity: "Level 6 · 45 m above the city",
+    capacity: "50 – 250 Guests",
     image: royalcasa,
     image2: royalcasa2,
-    text: "Our grandest hall sits on the sixth floor, beneath a ceiling of gathered gold drapes and crystal chandeliers, with a landscaped dining area beside it. Built for weddings, engagements, receptions and large corporate evenings.",
-    for: ["Weddings", "Engagements", "Exhibitions", "Corporate galas"],
+    text: "Our grandest hall sits on the sixth floor, beneath a ceiling of gathered gold drapes and crystal chandeliers, with a landscaped dining area beside it. Built for gatherings of up to 250 guests.",
+    for: ["Birthday", "Anniversary", "Engagement", "Reception", "Exhibition", "Corporate Event"],
   },
   {
-    name: "Petals Hall and Conference",
-    capacity: "25 – 500 guests",
+    name: "Petals Banquet Hall",
+    capacity: "25 – 500 Guests",
     image: petals,
     image2: null,
-    text: "One of the city's best-dressed conference and party halls. Petals hosts weddings, sangeet, roka, cocktails and anniversaries as well as private and corporate events.",
-    for: ["Sangeet & roka", "Cocktails", "Anniversaries", "Conferences"],
+    text: "Petals hosts sangeet, roka, cocktails, birthdays and anniversaries, as well as private and corporate events.",
+    for: ["Haldi & Mehendi", "Sangeet & Roka", "Cocktail", "Birthday", "Anniversary", "Conference"],
   },
   {
     name: "Ivory Hall",
-    capacity: "80 – 100 guests",
+    capacity: "80 – 100 Guests",
     image: ivory,
     image2: ivory2,
-    text: "A centrally air-conditioned party hall with lounge seating and a carved buffet counter. Sized for mid-scale gatherings.",
-    for: ["Ring ceremonies", "Birthdays", "Get-togethers", "Corporate meets"],
+    text: "An intimate, ivory-toned hall made for celebrations that feel close and personal. Soft lounge seating, warm lighting, and a beautifully carved buffet counter set the mood, all in perfect central air-conditioning.",
+    for: ["Ring Ceremony", "Birthday", "Anniversary", "Get-togethers", "Corporate Meets"],
   },
   {
     name: "Bluebell Hall",
-    capacity: "30 – 35 guests",
+    capacity: "30 – 35 Guests",
     image: bluebell,
     image2: bluebell2,
-    text: "A smaller hall with modern furnishings, for gatherings where everyone should be able to hear each other.",
-    for: ["Kitty parties", "Birthdays", "Doctors' meets", "Small gatherings"],
+    text: "Modern, cosy party hall made for conversations that actually flow. No loud crowds, no distance — just your closest people, close enough to hear every laugh, every story, every toast.",
+    for: ["Kitty Party", "Birthday", "Corporate Meet", "Small Gatherings"],
   },
 ];
 
 export const weekly = [
-  { day: "Tuesday", name: "Ladies Night", where: "Melting Pot", image: dining3, text: "An evening for the ladies, every Tuesday at the Melting Pot restaurant." },
-  { day: "Tuesday", name: "Ghazal Night with Candlelight", where: "Melting Pot", image: privatedining, text: "Every Tuesday, a candlelight dinner with live ghazals at the Melting Pot restaurant." },
-  { day: "Thursday", name: "Retro Night", where: "Melting Pot", image: dining2, text: "Golden-era Bollywood, every Thursday at the Melting Pot restaurant." },
-  { day: "Saturday", name: "Bollywood Night", where: "Melting Pot", image: meltingpot, text: "Bollywood hits and favourites, every Saturday at the Melting Pot restaurant." },
+  { day: "Tuesday", name: "Live Singing + Candlelight Dinner", where: "Melting Pot", image: privatedining, text: "An evening of soulful music and romantic flavours. Every Tuesday at the Melting Pot restaurant." },
+  { day: "Thursday", name: "Retro Bollywood Night", where: "Melting Pot", image: dining2, text: "Classic Bollywood hits, retro vibes and a night full of nostalgia. Every Thursday at Melting Pot." },
+  { day: "Sunday", name: "Bollywood Night", where: "Melting Pot", image: meltingpot, text: "Sunday nights sound better with live Bollywood and good food. Every Sunday at Melting Pot." },
 ];
 
 export const seasonal = ["New Year", "Baisakhi", "Halloween", "Christmas"];
@@ -275,7 +274,7 @@ export const spaces: Space[] = [
   { name: "Barrel Restaurant", image: bar3, text: "Dinner in a lounge setting, with booth seating and private areas for groups of ten.", to: "/dining" },
   { name: "Royal Casa", image: royalcasa3, text: "Gold drapes and crystal chandeliers on the sixth floor, built for weddings.", to: "/banquets" },
   { name: "Ivory Hall", image: ivory, text: "A centrally air-conditioned party hall for 80 to 100 guests, with lounge seating.", to: "/banquets" },
-  { name: "Petals Hall and Conference", image: conference, text: "Our hall for up to 500 guests, plus a fully equipped conference room.", to: "/banquets" },
+  { name: "Petals Banquet Hall", image: conference, text: "Our hall for up to 500 guests, plus a fully equipped conference room.", to: "/banquets" },
   roomSpace("Presidential Suite", "Our largest suite, with a sitting salon and marble detailing."),
   roomSpace("Executive Twin Bed Room"),
   roomSpace("Deluxe Room"),
@@ -284,7 +283,7 @@ export const spaces: Space[] = [
 /** Standing offers. Kept to what the hotel already provides; edit freely. */
 export const offers = [
   { title: "Book Direct & Save", image: deluxe, text: "Our best available rate, with buffet breakfast, mineral water and free valet parking included.", cta: "Book your stay", kind: "room" as const },
-  { title: "Evenings at Melting Pot", image: dining2, text: "Ladies Night and Ghazal Night on Tuesday, Retro Night on Thursday and Bollywood Night on Saturday.", cta: "See the programme", to: "/dining" as const },
+  { title: "Evenings at Melting Pot", image: dining2, text: "Live Singing + Candlelight Dinner on Tuesday, Retro Bollywood Night on Thursday and Bollywood Night on Sunday, all at Melting Pot.", cta: "See the programme", to: "/dining" as const },
   { title: "Weddings at Royal Casa", image: royalcasa, text: "A sixth-floor hall for up to 500 guests, with menus and décor planned by our events team.", cta: "Plan your event", kind: "event" as const },
 ];
 
