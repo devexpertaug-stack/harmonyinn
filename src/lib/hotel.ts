@@ -276,7 +276,7 @@ const roomSpace = (name: string, text?: string): Space => {
 export const spaces: Space[] = [
   { name: "Melting Pot", image: dining, text: "Indian, Oriental and Continental, cooked to order, with a music night every week.", to: "/dining" },
   { name: "Barrel Bar", image: bar, text: "A bar and lounge with friendly service, fair prices and seating for up to 75.", to: "/dining" },
-  { name: "Barrel Restaurant", image: bar3, text: "Dinner in a lounge setting, with booth seating and private areas for groups of ten.", to: "/dining" },
+  { name: "Barrel Bar", image: bar3, text: "Dinner in a lounge setting, with booth seating and private areas for groups of ten.", to: "/dining" },
   { name: "Royal Casa", image: royalcasa3, text: "Gold drapes and crystal chandeliers on the sixth floor, built for weddings.", to: "/banquets" },
   { name: "Ivory Hall", image: ivory, text: "A centrally air-conditioned party hall for 80 to 100 guests, with lounge seating.", to: "/banquets" },
   { name: "Petals Banquet Hall", image: conference, text: "Our hall for up to 500 guests, plus a fully equipped conference room.", to: "/banquets" },

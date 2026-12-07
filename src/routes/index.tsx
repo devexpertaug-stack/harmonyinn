@@ -623,8 +623,8 @@ function Explore() {
         onScroll={rail.update}
         className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-4 [scroll-padding-left:1rem] md:gap-5 md:px-[max(1.5rem,calc((100vw-72rem)/2))] md:[scroll-padding-left:max(1.5rem,calc((100vw-72rem)/2))]"
       >
-        {spaces.map((s) => (
-          <ExploreCard key={s.name} s={s} />
+        {spaces.map((s, i) => (
+          <ExploreCard key={`${s.name}-${i}`} s={s} />
         ))}
       </div>
     </section>
