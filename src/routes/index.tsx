@@ -99,8 +99,10 @@ function Hero() {
 
   return (
     <section className="grain relative h-[95svh] min-h-[640px] overflow-hidden bg-ink text-ink-foreground sm:h-[100svh] sm:min-h-[680px]">
-      {/* Video plays on all screen sizes, with better framing on mobile */}
-      <div className="absolute inset-0">
+      {/* Video plays on all screen sizes. On phones it fills only the area above the booking
+          bar (which covers the bottom of the hero there), so the wide shots are enlarged less
+          and more of each scene stays in view. */}
+      <div className="absolute inset-x-0 top-0 bottom-48 sm:bottom-0">
         <BgVideo src={videos.hero.src} poster={videos.hero.poster} />
       </div>
       <div className="veil absolute inset-0" />
@@ -324,7 +326,7 @@ function Pillars() {
     <section className="grid bg-ink text-ink-foreground sm:grid-cols-2 lg:grid-cols-4" aria-label="Stay, dine, celebrate and meet">
       {panels.map((s) => {
         const inner = (
-          <div className="relative flex h-full min-h-[30rem] flex-col justify-end lg:min-h-[36rem]">
+          <div className="relative flex h-full min-h-[30rem] flex-col justify-end overflow-hidden lg:min-h-[36rem]">
             <img src={s.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/50 to-ink/15" />
             <div className="relative p-7 sm:p-8">
