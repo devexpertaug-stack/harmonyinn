@@ -132,7 +132,7 @@ function Hero() {
             <label className={cell}>
               <span className={label}>Check-in</span>
               <input
-                type="date"
+                type="date" lang="en-IN"
                 value={ci}
                 min={today()}
                 onChange={(e) => {
@@ -146,7 +146,7 @@ function Hero() {
             <label className={`${cell} border-r-0 md:border-r`}>
               <span className={label}>Check-out</span>
               <input
-                type="date"
+                type="date" lang="en-IN"
                 value={co}
                 min={ci ? addDays(ci, 1) : undefined}
                 onChange={(e) => setCo(e.target.value)}

@@ -160,7 +160,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
               <div className="grid grid-cols-2 gap-4">
                 <Field label={kind === "room" ? "Check-in" : "Event date"}>
                   <input
-                    type="date"
+                    type="date" lang="en-IN"
                     name="check_in"
                     min={today()}
                     value={checkIn}
@@ -174,7 +174,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
                 {kind === "room" ? (
                   <Field label="Check-out">
                     <input
-                      type="date"
+                      type="date" lang="en-IN"
                       name="check_out"
                       min={addDays(checkIn, 1)}
                       value={checkOut}
