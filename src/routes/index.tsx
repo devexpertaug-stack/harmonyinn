@@ -79,7 +79,7 @@ function Home() {
 }
 
 /* ---------------------------------- Hero ---------------------------------- */
-/* The original Lovable hero: façade photo, gold rule + eyebrow, large serif name,
+/* The original hero: façade photo, gold rule + eyebrow, large serif name,
    italic line, and the ivory booking bar along the bottom edge. */
 
 function Hero() {
@@ -349,7 +349,7 @@ function Pillars() {
 }
 
 /* ---------------------------------- Rooms --------------------------------- */
-/* The original Lovable "Rooms & Suites" list: hover or tap a room to open it,
+/* The original "Rooms & Suites" list: hover or tap a room to open it,
    with a sticky photo that cross-fades on desktop. */
 
 function RoomsSection() {

@@ -4,7 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Theme: the original Lovable palette and type (warm ivory, antique gold, deep ink;
+/* Theme: the original palette and type (warm ivory, antique gold, deep ink;
    Cormorant Garamond headings with Jost body text). */
 @theme inline {
   --font-display: "Cormorant Garamond", Georgia, serif;
@@ -169,7 +169,7 @@
   background: var(--gradient-gold);
 }
 
-/* Buttons: square, uppercase and letter-spaced, as on the Lovable site */
+/* Buttons: square, uppercase and letter-spaced, as on the original site */
 @utility btn {
   display: inline-flex;
   align-items: center;
