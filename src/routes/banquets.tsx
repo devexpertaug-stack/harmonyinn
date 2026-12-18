@@ -39,14 +39,14 @@ function Banquets() {
 
       <section
         id={venueSlug(lead!.name)}
-        className="mx-auto grid max-w-6xl scroll-mt-20 items-center gap-14 px-6 py-24 md:grid-cols-[1fr_1.3fr] md:py-28"
+        className="mx-auto grid max-w-6xl scroll-mt-20 grid-cols-1 items-center gap-14 px-6 py-24 md:grid-cols-[1fr_1.3fr] md:py-28"
       >
         <div data-reveal>
           <div className="eyebrow">{lead!.capacity}</div>
           <h2 className="mt-3 text-5xl text-ink md:text-6xl">{lead!.name}</h2>
           <p className="mt-6 leading-relaxed text-ink/75">{lead!.text}</p>
           <p className="mt-5 text-[0.8rem] font-medium text-gold">{lead!.for.join(" · ")}</p>
-          <button onClick={() => openBooking("event", lead!.name)} className="btn btn-gold mt-8">
+          <button onClick={() => openBooking("event", lead!.name)} className="btn btn-gold mt-8 max-w-full text-center leading-relaxed whitespace-normal sm:whitespace-nowrap">
             Enquire for Royal Casa Banquet Hall
           </button>
         </div>
@@ -68,7 +68,7 @@ function Banquets() {
           <article
             key={v.name}
             id={venueSlug(v.name)}
-            className="mx-auto grid max-w-6xl scroll-mt-20 items-center gap-10 border-b border-ink/10 px-6 py-16 last:border-0 md:grid-cols-2"
+            className="mx-auto grid max-w-6xl scroll-mt-20 grid-cols-1 items-center gap-10 border-b border-ink/10 px-6 py-16 last:border-0 md:grid-cols-2"
             data-reveal
           >
             <div className={`img-zoom aspect-[16/11] ${i % 2 ? "md:order-2" : ""}`}>
@@ -79,7 +79,10 @@ function Banquets() {
               <h3 className="mt-3 text-4xl text-ink sm:text-5xl">{v.name}</h3>
               <p className="mt-5 leading-relaxed text-ink/75">{v.text}</p>
               <p className="mt-5 text-[0.8rem] font-medium text-gold">{v.for.join(" · ")}</p>
-              <button onClick={() => openBooking("event", v.name)} className="btn btn-gold mt-8">
+              <button
+                onClick={() => openBooking("event", v.name)}
+                className="btn btn-gold mt-8 max-w-full text-center leading-relaxed whitespace-normal sm:whitespace-nowrap"
+              >
                 Enquire for {v.name}
               </button>
             </div>
@@ -89,7 +92,7 @@ function Banquets() {
 
       <section
         id="conference"
-        className="mx-auto grid max-w-6xl scroll-mt-20 items-center gap-12 px-6 py-24 md:grid-cols-[1fr_1.3fr]"
+        className="mx-auto grid max-w-6xl scroll-mt-20 grid-cols-1 items-center gap-12 px-6 py-24 md:grid-cols-[1fr_1.3fr]"
       >
         <div className="img-zoom aspect-[4/5]" data-reveal>
           <img src={img.conference} alt="Conference room" loading="lazy" className="h-full w-full object-cover" />
