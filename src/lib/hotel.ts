@@ -8,6 +8,7 @@ import lounge from "@/assets/photos/lounge.jpg";
 import nook from "@/assets/photos/nook.jpg";
 import lights from "@/assets/photos/lights.jpg";
 import petals from "@/assets/photos/petals.jpg";
+import petalsHall from "@/assets/photos/petals-hall.jpg";
 import corridor from "@/assets/photos/corridor.jpg";
 import executive from "@/assets/photos/executive.jpg";
 import executive2 from "@/assets/photos/executive2.jpg";
@@ -225,6 +226,17 @@ export const testimonials = [
   { name: "Hrithika Ramteke", text: "The hotel is clean, the hospitality great, and the cook excellent. It was an amazing experience." },
 ];
 
+/** Google reviews of the hotel, quoted as posted (only obvious typos fixed; "…" marks a cut). */
+export const googleReviews = [
+  { name: "Ishank Sahadeva", rating: 5, text: "For events and party, it's the best place in town. Staff is extremely cooperative and high in values. Food is mouth-watering and the best part is the premises and luxury feeling. I can quote my overall experience as ‘Luxury Redefined’." },
+  { name: "Vaishali Singh", rating: 5, text: "I've had a wonderful experience with this hotel. I ordered a customised Malai kebab from them; I needed it without chilli. Receptionist Arshad and the Chef are really kind, sweet and patient with the customers." },
+  { name: "Uttarakhand Bhaskar", rating: 5, text: "Very nice hotel, it gives a rich feel when you enter. All services are available and the rooms are very clean. Food quality is very good. I always try to get a room in the same hotel whenever I visit Meerut." },
+  { name: "Akshay Kumar", rating: 5, text: "One of the best hotels on Garh Road, Meerut, and the one hotel that was crowned the best hotel of Meerut in its early years. We've been here many times for lunch and dinner and attended many gatherings." },
+  { name: "Paras Singh", rating: 4, text: "We organised a retirement party in the first-floor banquet hall and the arrangements, services and food were all very good and on the superior side of quality. The place is clean and very well managed." },
+  { name: "Avin Garg", rating: 5, text: "The food and the ambience were just marvellous. Your chicken lababdar with the butter naan made the day, and the lighting just matched the mood… excellent service :-)" },
+  { name: "Sarang Rastogi", rating: 5, text: "Food has been improved drastically since my last review. Already loved their ambience and now loved their food too." },
+];
+
 export const faqs = [
   { q: "What time are check-in and check-out?", a: "Check-in and check-out are both at 12:00 noon. Early check-in and late check-out can be arranged, subject to availability. To guarantee an early arrival, reserve from the previous night." },
   { q: "What do I need to bring at check-in?", a: "Please carry photo identification. Foreign nationals need a passport and valid visa. Indian nationals can use a passport, driving licence or voter ID." },
@@ -278,7 +290,8 @@ export const spaces: Space[] = [
   { name: "Barrel Bar", image: bar3, text: "Dinner in a lounge setting, with booth seating and private areas for groups of ten.", to: "/dining" },
   { name: "Royal Casa", image: royalcasa3, text: "Gold drapes and crystal chandeliers on the sixth floor, built for weddings.", to: "/banquets" },
   { name: "Ivory Hall", image: ivory, text: "A centrally air-conditioned party hall for 80 to 100 guests, with lounge seating.", to: "/banquets" },
-  { name: "Petals Banquet Hall", image: conference, text: "Our hall for up to 500 guests, plus a fully equipped conference room.", to: "/banquets" },
+  { name: "Bluebell Hall", image: bluebell, text: "A modern, cosy party hall for 30 to 35 guests, made for birthdays, kitty parties and small get-togethers.", to: "/banquets" },
+  { name: "Petals Banquet Hall", image: petalsHall, text: "Our hall for up to 500 guests, plus a fully equipped conference room.", to: "/banquets" },
   roomSpace("Presidential Suite", "Our largest suite, with a sitting salon and marble detailing."),
   roomSpace("Executive Twin Bed Room"),
   roomSpace("Deluxe Room"),
@@ -288,7 +301,7 @@ export const spaces: Space[] = [
 export const offers = [
   { title: "Book Direct & Save", image: deluxe, text: "Our best available rate, with buffet breakfast, mineral water and free valet parking included.", cta: "Book your stay", kind: "room" as const },
   { title: "Evenings at Melting Pot", image: dining2, text: "Live Singing + Candlelight Dinner on Tuesday, Retro Bollywood Night on Thursday and Bollywood Night on Sunday, all at Melting Pot.", cta: "See the programme", to: "/dining" as const },
-  { title: "Weddings at Royal Casa", image: royalcasa, text: "A sixth-floor hall for up to 500 guests, with menus and décor planned by our events team.", cta: "Plan your event", kind: "event" as const },
+  { title: "Special Celebration at Royal Casa", image: royalcasa, text: "A sixth-floor hall for up to 250 guests, with menus and décor planned by our events team.", cta: "Plan your event", kind: "event" as const },
 ];
 
 export const gallery = [presidential, dining, reception, royalcasa3, dining3, deluxe, facade, lounge, royalcasa2, executive, meltingpot, welcome];

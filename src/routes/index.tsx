@@ -21,6 +21,7 @@ import {
   img,
   rooms,
   testimonials,
+  googleReviews,
   inr,
   contact,
   weekly,
@@ -454,66 +455,44 @@ function Trio() {
 /* --------------------------------- Reviews -------------------------------- */
 
 function Reviews() {
-  const [cur, setCur] = useState(0);
-  const n = testimonials.slice(0, 4).length;
-  const holdRef = useRef(false);
-
-  useEffect(() => {
-    const t = setInterval(() => {
-      if (!holdRef.current) setCur((c) => (c + 1) % n);
-    }, 5000);
-    return () => clearInterval(t);
-  }, [n]);
-
+  // The list is shown twice in a row so the strip can scroll forever without a jump.
+  // Each card carries its own right padding (not a flex gap), so half the strip is exactly one set.
+  const reviews = [
+    ...googleReviews.map((r) => ({ ...r, source: "Google review" })),
+    ...testimonials.map((t) => ({ ...t, rating: 5, source: "Guest review" })),
+  ];
+  const strip = [...reviews, ...reviews];
   return (
-    <section className="bg-sand">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
-        <h2 className="text-center text-4xl text-ink sm:text-[2.6rem]" data-reveal>
+    <section className="overflow-hidden bg-sand">
+      <div className="py-20 md:py-24">
+        <h2 className="px-6 text-center text-4xl text-ink sm:text-[2.6rem]" data-reveal>
           What Our Guests Say
         </h2>
 
-        {/* Mobile: auto-sliding single card */}
-        <div
-          className="relative mt-14 overflow-hidden md:hidden"
-          onMouseEnter={() => (holdRef.current = true)}
-          onMouseLeave={() => (holdRef.current = false)}
-          onTouchStart={() => (holdRef.current = true)}
-          onTouchEnd={() => { holdRef.current = false; }}
-        >
-          {testimonials.slice(0, 4).map((t, i) => (
-            <figure
-              key={t.name}
-              className={`rounded-2xl border border-border bg-card p-6 transition-opacity duration-700 ${
-                i === cur ? "opacity-100" : "pointer-events-none absolute inset-0 opacity-0"
-              }`}
-            >
-              <blockquote className="text-[0.86rem] leading-[1.75] text-ink/85">{t.text}</blockquote>
-              <figcaption className="mt-5 text-[0.8rem] font-semibold text-ink">{t.name} | Guest review</figcaption>
-              <div className="mt-1.5 text-[0.7rem] tracking-[0.2em] text-gold">★★★★★</div>
-            </figure>
-          ))}
-          {/* Dots */}
-          <div className="mt-5 flex justify-center gap-2">
-            {testimonials.slice(0, 4).map((t, i) => (
-              <button
-                key={t.name}
-                aria-label={`Review ${i + 1}`}
-                onClick={() => { setCur(i); holdRef.current = true; }}
-                className={`h-1.5 rounded-full transition-all duration-300 ${i === cur ? "w-6 bg-gold" : "w-3 bg-border"}`}
-              />
+        {/* A slow, continuous strip of reviews. Hover or touch pauses it. */}
+        <div className="mt-14 [mask-image:linear-gradient(to_right,transparent,black_2%,black_98%,transparent)] motion-reduce:overflow-x-auto sm:[mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+          <div
+            style={{ animationDuration: `${reviews.length * 9}s` }}
+            className="flex w-max [animation:marquee_45s_linear_infinite] hover:[animation-play-state:paused] active:[animation-play-state:paused] motion-reduce:[animation:none]">
+            {strip.map((t, i) => (
+              <div key={i} className="w-[80vw] shrink-0 pr-5 sm:w-[23rem] sm:pr-6" aria-hidden={i >= reviews.length}>
+                <figure className="flex h-full flex-col rounded-2xl border border-border bg-card p-6">
+                  <div className="text-[0.75rem] tracking-[0.2em] text-gold" aria-label={`${t.rating} out of 5 stars`}>
+                    {"★".repeat(t.rating)}
+                    <span className="text-gold/30">{"★".repeat(5 - t.rating)}</span>
+                  </div>
+                  <blockquote className="mt-4 flex-1 text-[0.92rem] leading-[1.75] text-ink/85">“{t.text}”</blockquote>
+                  <figcaption className="mt-5 text-[0.8rem] font-semibold text-ink">{t.name} | {t.source}</figcaption>
+                </figure>
+              </div>
             ))}
           </div>
         </div>
 
-        {/* Desktop: static grid */}
-        <div className="mt-14 hidden grid-cols-4 gap-6 md:grid">
-          {testimonials.slice(0, 4).map((t) => (
-            <figure key={t.name} className="rounded-2xl border border-border bg-card p-6" data-reveal>
-              <blockquote className="text-[0.86rem] leading-[1.75] text-ink/85">{t.text}</blockquote>
-              <figcaption className="mt-5 text-[0.8rem] font-semibold text-ink">{t.name} | Guest review</figcaption>
-              <div className="mt-1.5 text-[0.7rem] tracking-[0.2em] text-gold">★★★★★</div>
-            </figure>
-          ))}
+        <div className="mt-12 flex justify-center px-6">
+          <a href={contact.maps} target="_blank" rel="noreferrer" className="btn btn-ghost">
+            Read all reviews on Google
+          </a>
         </div>
       </div>
     </section>
