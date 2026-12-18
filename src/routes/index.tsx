@@ -490,7 +490,7 @@ function Reviews() {
         </div>
 
         <div className="mt-12 flex justify-center px-6">
-          <a href={contact.maps} target="_blank" rel="noreferrer" className="btn btn-ghost">
+          <a href={contact.googleReviews} target="_blank" rel="noreferrer" className="btn btn-ghost">
             Read all reviews on Google
           </a>
         </div>

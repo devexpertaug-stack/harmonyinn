@@ -92,6 +92,9 @@ export const contact = {
   email: "info@hotelharmonyinn.com",
   enquiryEmail: "enquiry@hotelharmonyinn.com",
   maps: "https://g.page/HotelHarmonyInn?share",
+  /** The hotel's Google reviews page (Google Travel), used by "Read all reviews on Google". */
+  googleReviews:
+    "https://www.google.com/travel/hotels/Hotel%20Harmony%20Inn%2C%20Opp.%20Nai%20Sadak%2C%20Garh%20Rd/entity/CgsImM-7-NHWjOzXARAB?q=hotel%20harmony%20inn&g2lbs=ALtlIY0WAvXyskHCOLc1XA98cL5eg_EP9gy6xHNF3JC5fnU9vIdNP8rheccEq3jhtkHTVUVAPAzKN9Y79hk8_GFoI_DEfHM25d2W8S4jszBfeloW7MUvDtbARtjYy-FqoBoGZe86hNRckt3FC1joH3WRKV3fm-ICIlsxD0FOARqUwHv8JaMZ0KCi_cR5qo87ymGbajEOjMsit5BBCyKEQCvzOguLN-hHLbG_XJkUh4k78PhkHNP5b7lw1RGevfheMaTeA7GSoPLxKjM0gLmiQMOGqJLC8ZNlNw%3D%3D&hl=en-IN&gl=in&cs=1&ssta=1&ts=CAESCgoCCAMKAggDEAAaIAoCGgASGhIUCgcI6w8QARgBEgcI6w8QARgCGAEyAhAAKgkKBToDSU5SGgA&rp=OAJAAEgCeMOXkfeQt93vTHji4cLq2KDp3A-iASpIb3RlbCBIYXJtb255IElubiwgT3BwLiBOYWkgU2FkYWssIEdhcmggUmTAAQOaAgIIAMICHAoaDQBASEUSEwim3J3iutyYAxV3Cv8IHccgPVTKAj2qAToQATIfEAEiG_zQxibgPuUnTVjzDbYUaMp2_f9sn0w05FAmVTIVEAIiEWhvdGVsIGhhcm1vbnkgaW5u&ap=aAE&ictx=111&ved=0CAAQ5JsGahcKEwj43-LlutyYAxUAAAAAHQAAAAAQAw&utm_campaign=sharing&utm_medium=link&utm_source=htls",
   social: [
     ["Instagram", "https://www.instagram.com/hotelharmonyinnm/"],
     ["Facebook", "https://www.facebook.com/harmonyinnmeer/"],
