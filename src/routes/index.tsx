@@ -585,7 +585,7 @@ function ExploreCard({ s }: { s: (typeof spaces)[number] }) {
       {body}
     </Link>
   ) : (
-    <Link to={s.to} className={cls}>
+    <Link to={s.to} {...(s.hash ? { hash: s.hash } : {})} className={cls}>
       {body}
     </Link>
   );

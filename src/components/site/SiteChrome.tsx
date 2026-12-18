@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { contact, rooms, roomSlug, venues } from "@/lib/hotel";
+import { contact, rooms, roomSlug, venues, venueSlug } from "@/lib/hotel";
 import { useBooking } from "./Booking";
 
 type NavItem = {
@@ -286,7 +286,7 @@ export function Footer() {
               <div className={col}>Celebrate</div>
               <div className="mt-4">
                 {venues.map((v) => (
-                  <Link key={v.name} to="/banquets" className={item}>
+                  <Link key={v.name} to="/banquets" hash={venueSlug(v.name)} className={item}>
                     {v.name}
                   </Link>
                 ))}

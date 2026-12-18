@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useBooking } from "@/components/site/Booking";
 import { PageHero } from "@/components/site/SiteChrome";
-import { img, venues, contact, videos } from "@/lib/hotel";
+import { img, venues, contact, videos, venueSlug } from "@/lib/hotel";
 
 export const Route = createFileRoute("/banquets")({
   head: () => ({
@@ -37,7 +37,10 @@ function Banquets() {
         </button>
       </PageHero>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-24 md:grid-cols-[1fr_1.3fr] md:py-28">
+      <section
+        id={venueSlug(lead!.name)}
+        className="mx-auto grid max-w-6xl scroll-mt-20 items-center gap-14 px-6 py-24 md:grid-cols-[1fr_1.3fr] md:py-28"
+      >
         <div data-reveal>
           <div className="eyebrow">{lead!.capacity}</div>
           <h2 className="mt-3 text-5xl text-ink md:text-6xl">{lead!.name}</h2>
@@ -64,7 +67,8 @@ function Banquets() {
         {rest.map((v, i) => (
           <article
             key={v.name}
-            className="mx-auto grid max-w-6xl items-center gap-10 border-b border-ink/10 px-6 py-16 last:border-0 md:grid-cols-2"
+            id={venueSlug(v.name)}
+            className="mx-auto grid max-w-6xl scroll-mt-20 items-center gap-10 border-b border-ink/10 px-6 py-16 last:border-0 md:grid-cols-2"
             data-reveal
           >
             <div className={`img-zoom aspect-[16/11] ${i % 2 ? "md:order-2" : ""}`}>
