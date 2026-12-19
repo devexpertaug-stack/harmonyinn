@@ -155,7 +155,7 @@ function Lightbox({
         src={p.src}
         alt={p.caption}
         onClick={(e) => e.stopPropagation()}
-        className="animate-rise max-h-[80vh] max-w-[92vw] object-contain"
+        className="max-h-[80vh] max-w-[92vw] object-contain"
       />
       <p className="mt-4 text-center text-sm text-ink-foreground/85" onClick={(e) => e.stopPropagation()}>
         {p.caption} <span className="num ml-2 text-ink-foreground/50">{index + 1} / {n}</span>

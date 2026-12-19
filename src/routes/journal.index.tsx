@@ -27,7 +27,6 @@ function Journal() {
           to="/journal/$slug"
           params={{ slug: lead!.slug }}
           className="group grid items-end gap-10 border-b border-border pb-20 md:grid-cols-[1.6fr_1fr]"
-          data-reveal
         >
           <div className="img-zoom aspect-[16/10]">
             <img src={postImage(lead!)} alt="" className="h-full w-full object-cover" />
@@ -41,7 +40,7 @@ function Journal() {
         </Link>
         <div className="mt-20 grid gap-x-10 gap-y-16 md:grid-cols-2">
           {rest.map((p) => (
-            <Link key={p.slug} to="/journal/$slug" params={{ slug: p.slug }} className="group block" data-reveal>
+            <Link key={p.slug} to="/journal/$slug" params={{ slug: p.slug }} className="group block">
               <div className="img-zoom aspect-[4/3]">
                 <img src={postImage(p)} alt="" loading="lazy" className="h-full w-full object-cover" />
               </div>

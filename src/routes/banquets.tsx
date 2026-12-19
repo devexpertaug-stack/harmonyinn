@@ -41,7 +41,7 @@ function Banquets() {
         id={venueSlug(lead!.name)}
         className="mx-auto grid max-w-6xl scroll-mt-20 grid-cols-1 items-center gap-14 px-6 py-24 md:grid-cols-[1fr_1.3fr] md:py-28"
       >
-        <div data-reveal>
+        <div>
           <div className="eyebrow">{lead!.capacity}</div>
           <h2 className="mt-3 text-5xl text-ink md:text-6xl">{lead!.name}</h2>
           <p className="mt-6 leading-relaxed text-ink/75">{lead!.text}</p>
@@ -50,7 +50,7 @@ function Banquets() {
             Enquire for Royal Casa Banquet Hall
           </button>
         </div>
-        <div className="grid grid-cols-6 gap-4" data-reveal>
+        <div className="grid grid-cols-6 gap-4">
           <div className="img-zoom col-span-6 aspect-[3/2]">
             <img src={lead!.image} alt="Royal Casa under gold drapes and chandeliers" loading="lazy" className="h-full w-full object-cover" />
           </div>
@@ -69,7 +69,6 @@ function Banquets() {
             key={v.name}
             id={venueSlug(v.name)}
             className="mx-auto grid max-w-6xl scroll-mt-20 grid-cols-1 items-center gap-10 border-b border-ink/10 px-6 py-16 last:border-0 md:grid-cols-2"
-            data-reveal
           >
             <div className={`img-zoom aspect-[16/11] ${i % 2 ? "md:order-2" : ""}`}>
               <img src={v.image} alt={v.name} loading="lazy" className="h-full w-full object-cover" />
@@ -94,10 +93,10 @@ function Banquets() {
         id="conference"
         className="mx-auto grid max-w-6xl scroll-mt-20 grid-cols-1 items-center gap-12 px-6 py-24 md:grid-cols-[1fr_1.3fr]"
       >
-        <div className="img-zoom aspect-[4/5]" data-reveal>
+        <div className="img-zoom aspect-[4/5]">
           <img src={img.conference} alt="Conference room" loading="lazy" className="h-full w-full object-cover" />
         </div>
-        <div data-reveal>
+        <div>
           <div className="eyebrow">Conference</div>
           <h2 className="mt-3 text-4xl text-ink md:text-5xl">A conference room, fully equipped.</h2>
           <p className="mt-6 leading-relaxed text-ink/75">

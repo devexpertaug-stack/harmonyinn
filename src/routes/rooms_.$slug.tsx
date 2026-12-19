@@ -50,9 +50,9 @@ function RoomPage() {
   return (
     <>
       <section className="relative flex h-[82svh] min-h-[540px] items-end overflow-hidden bg-ink text-ink-foreground">
-        <img src={r.image} alt={r.name} className="animate-kenburns absolute inset-0 h-full w-full object-cover" />
+        <img src={r.image} alt={r.name} className="absolute inset-0 h-full w-full object-cover" />
         <div className="veil absolute inset-0" />
-        <div className="animate-rise relative mx-auto w-full max-w-6xl px-6 pb-16">
+        <div className="relative mx-auto w-full max-w-6xl px-6 pb-16">
           <Link to="/rooms" className="text-[0.8rem] font-medium text-ink-foreground/85 hover:text-ink-foreground">
             ← Rooms &amp; Suites
           </Link>
@@ -70,9 +70,9 @@ function RoomPage() {
           <div className="eyebrow">The room</div>
           <p className="mt-4 font-display text-3xl leading-snug text-ink">{r.text}</p>
 
-          <div className="mt-12" data-reveal>
+          <div className="mt-12">
             <div className="aspect-[4/3] overflow-hidden bg-sand">
-              <img key={pic} src={pic} alt={`${r.name}, photo ${shown + 1}`} className="animate-rise h-full w-full object-cover" />
+              <img key={pic} src={pic} alt={`${r.name}, photo ${shown + 1}`} className="h-full w-full object-cover" />
             </div>
             <div className="mt-3 flex gap-3">
               {r.gallery.map((g, i) => (
@@ -88,7 +88,7 @@ function RoomPage() {
             </div>
           </div>
 
-          <div className="mt-14" data-reveal>
+          <div className="mt-14">
             <div className="eyebrow">In the room</div>
             <ul className="mt-5 grid gap-3 text-[0.9rem] text-ink/80 sm:grid-cols-2">
               {r.amenities.map((a) => (

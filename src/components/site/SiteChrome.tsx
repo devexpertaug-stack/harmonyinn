@@ -192,14 +192,13 @@ export function Header() {
           </div>
           <div className="grid flex-1 content-center gap-12 md:grid-cols-[1.3fr_1fr]">
             <nav className="flex flex-col gap-2">
-              {menu.map((m, i) => (
+              {menu.map((m) => (
                 <Link
                   key={m.label}
                   to={m.to}
                   {...(m.hash ? { hash: m.hash } : {})}
                   onClick={() => setOpen(false)}
                   className="font-display text-4xl leading-tight text-ink-foreground/85 transition hover:translate-x-2 hover:text-ink-foreground sm:text-6xl"
-                  style={{ transitionDelay: open ? `${i * 40}ms` : "0ms" }}
                 >
                   {m.label}
                 </Link>
@@ -413,50 +412,6 @@ export function BgVideo({ src, poster, className = "" }: { src: string; poster: 
   );
 }
 
-/** Fades sections in as they scroll into view. Elements opt in with `data-reveal`. */
-export function useReveal() {
-  useEffect(() => {
-    const root = document.documentElement;
-    const show = (el: Element) => el.setAttribute("data-in", "");
-
-    // Without IntersectionObserver there is nothing to trigger the fade, so never hide content.
-    if (!("IntersectionObserver" in window)) {
-      document.querySelectorAll("[data-reveal]").forEach(show);
-      return;
-    }
-
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            show(e.target);
-            io.unobserve(e.target);
-          }
-        }),
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
-    );
-    const seen = new WeakSet<Element>();
-    // Picks up every [data-reveal] element, whenever it appears. A page opened by a link click
-    // mounts its content after this hook ran, so a one-off scan at navigation time can miss it.
-    const scan = () =>
-      document.querySelectorAll("[data-reveal]:not([data-in])").forEach((el) => {
-        if (!seen.has(el)) {
-          seen.add(el);
-          io.observe(el);
-        }
-      });
-    scan();
-    const mo = new MutationObserver(scan);
-    mo.observe(document.body, { childList: true, subtree: true });
-    root.classList.add("reveal-ready");
-    return () => {
-      mo.disconnect();
-      io.disconnect();
-      root.classList.remove("reveal-ready");
-    };
-  }, []);
-}
-
 export function PageHero({
   eyebrow,
   title,
@@ -476,11 +431,11 @@ export function PageHero({
         {video ? (
           <BgVideo src={video} poster={image} />
         ) : (
-          <img src={image} alt="" className="animate-kenburns h-full w-full object-cover" />
+          <img src={image} alt="" className="h-full w-full object-cover" />
         )}
       </div>
       <div className="veil absolute inset-0" />
-      <div className="animate-rise relative mx-auto max-w-4xl px-6 pt-16 text-center">
+      <div className="relative mx-auto max-w-4xl px-6 pt-16 text-center">
         <div className="text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-ink-foreground/85">{eyebrow}</div>
         <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl md:text-7xl">{title}</h1>
         {children}
@@ -501,7 +456,7 @@ export function SectionTitle({
   children?: ReactNode;
 }) {
   return (
-    <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-xl"} data-reveal>
+    <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-xl"}>
       {eyebrow && <div className="eyebrow">{eyebrow}</div>}
       <h2 className="mt-3 text-4xl leading-[1.1] text-ink sm:text-5xl">{title}</h2>
       {children && <div className="mt-5 leading-relaxed text-muted-foreground">{children}</div>}

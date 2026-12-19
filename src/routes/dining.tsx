@@ -36,7 +36,7 @@ function Dining() {
 
       {/* ───────────── Melting Pot ───────────── */}
       <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-24 md:grid-cols-[1fr_1.15fr] md:py-28">
-        <div data-reveal>
+        <div>
           <div className="eyebrow">Melting Pot · Restaurant</div>
           <h2 className="mt-3 text-4xl leading-[1.15] text-ink sm:text-5xl">Indian, Oriental, Continental.</h2>
           <p className="mt-6 leading-relaxed text-ink/75">
@@ -49,7 +49,7 @@ function Dining() {
             </a>
           </div>
         </div>
-        <div className="grid grid-cols-6 gap-4" data-reveal>
+        <div className="grid grid-cols-6 gap-4">
           <div className="img-zoom col-span-4 aspect-[3/4]">
             <img src={img.dining3} alt="Melting Pot banquette seating" loading="lazy" className="h-full w-full object-cover" />
           </div>
@@ -68,13 +68,13 @@ function Dining() {
           <img src={img.bar} alt="The bar counter at Barrel" loading="lazy" className="h-full w-full object-cover" />
         </div>
         <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-2">
-          <div data-reveal>
+          <div>
             <div className="eyebrow !text-gold">Barrel · The Bar</div>
             <h2 className="mt-3 text-4xl leading-[1.15] sm:text-5xl">
               Low light, good music, an honest pour.
             </h2>
           </div>
-          <div data-reveal>
+          <div>
             <p className="leading-relaxed text-ink-foreground/80">
               Barrel is a bar and lounge built on friendly, quick service and fair prices. It seats
               up to 75, has two private areas for 10 guests each, and a neon-lit smoking lounge.
@@ -109,7 +109,7 @@ function Dining() {
       {/* ───────────── Weekly programme ───────────── */}
       <section className="bg-sand">
         <div className="mx-auto max-w-6xl px-6 py-24">
-          <div className="text-center" data-reveal>
+          <div className="text-center">
             <div className="eyebrow">The weekly programme</div>
             <h2 className="mt-3 text-4xl text-ink sm:text-5xl">Evenings at Melting Pot</h2>
             <p className="mx-auto mt-5 max-w-lg text-ink/70">
@@ -119,7 +119,7 @@ function Dining() {
           </div>
           <div className="mt-14 grid gap-8 sm:grid-cols-3">
             {weekly.map((w) => (
-              <article key={w.name} data-reveal>
+              <article key={w.name}>
                 <div className="img-zoom aspect-[4/5]">
                   <img src={w.image} alt={`${w.name} at ${w.where}`} loading="lazy" className="h-full w-full object-cover" />
                 </div>

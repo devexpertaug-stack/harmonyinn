@@ -108,7 +108,7 @@ function Hero() {
       </div>
       <div className="veil absolute inset-0" />
       <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-40 sm:pb-60 md:pb-48">
-        <div className="animate-rise max-w-3xl">
+        <div className="max-w-3xl">
           <div className="flex items-center gap-4">
             <span className="gold-rule !w-10" />
             <span className="eyebrow">Main Garh Road · Meerut</span>
@@ -116,7 +116,7 @@ function Hero() {
           <h1 className="mt-6 text-5xl leading-[1] sm:text-6xl md:text-7xl lg:text-[5.5rem]">
             Hotel Harmony Inn
           </h1>
-          <p className="animate-rise-late mt-6 max-w-lg font-display text-xl italic opacity-85 sm:text-2xl">
+          <p className="mt-6 max-w-lg font-display text-xl italic opacity-85 sm:text-2xl">
             Carved stone, warm light and unhurried service, in the heart of the city.
           </p>
         </div>
@@ -182,7 +182,7 @@ function Hero() {
 function Intro() {
   return (
     <section className="mx-auto max-w-5xl px-6 py-24 text-center md:py-28">
-      <div data-reveal>
+      <div>
         <div className="text-[0.7rem] font-medium uppercase tracking-[0.22em] text-ink/70">
           Hotel Harmony Inn, Garh Road, Meerut
         </div>
@@ -195,7 +195,7 @@ That is the promise of Harmony Inn. Come, experience the harmony of comfort, car
         </p>
         <p className="mt-5 text-sm text-ink/75">Carved stone, warm light, unhurried service.</p>
       </div>
-      <ul className="mt-16 grid grid-cols-3 gap-y-10 sm:grid-cols-4 md:grid-cols-7" data-reveal>
+      <ul className="mt-16 grid grid-cols-3 gap-y-10 sm:grid-cols-4 md:grid-cols-7">
         {highlights.map((h) => {
           const Icon = icons[h.icon];
           return (
@@ -360,7 +360,7 @@ function RoomsSection() {
   const [active, setActive] = useState(0);
   return (
     <section className="mx-auto max-w-6xl px-6 py-16 md:px-8 md:py-20">
-      <div className="text-center" data-reveal>
+      <div className="text-center">
         <div className="eyebrow">Accommodation</div>
         <h2 className="mt-3 text-5xl md:text-6xl">Rooms &amp; Suites</h2>
         <Link
@@ -439,13 +439,13 @@ function RoomsSection() {
 function Trio() {
   return (
     <section className="mx-auto grid max-w-[1400px] grid-cols-3 items-center gap-3 px-3 py-20 sm:gap-5 sm:px-5 md:py-24">
-      <div className="img-zoom aspect-[4/3]" data-reveal>
+      <div className="img-zoom aspect-[4/3]">
         <img src={img.lounge} alt="The lobby lounge beneath the jaali ceiling" loading="lazy" className="h-full w-full object-cover" />
       </div>
-      <div className="img-zoom aspect-[4/5]" data-reveal>
+      <div className="img-zoom aspect-[4/5]">
         <img src={img.facade} alt="Hotel Harmony Inn façade lit at dusk" loading="lazy" className="h-full w-full object-cover" />
       </div>
-      <div className="img-zoom aspect-[4/3]" data-reveal>
+      <div className="img-zoom aspect-[4/3]">
         <img src={img.dining2} alt="Melting Pot restaurant" loading="lazy" className="h-full w-full object-cover" />
       </div>
     </section>
@@ -465,7 +465,7 @@ function Reviews() {
   return (
     <section className="overflow-hidden bg-sand">
       <div className="py-20 md:py-24">
-        <h2 className="px-6 text-center text-4xl text-ink sm:text-[2.6rem]" data-reveal>
+        <h2 className="px-6 text-center text-4xl text-ink sm:text-[2.6rem]">
           What Our Guests Say
         </h2>
 
@@ -509,13 +509,13 @@ function Evenings() {
       </div>
       <div className="absolute inset-0 bg-ink/60" />
       <div className="relative mx-auto max-w-5xl px-6 py-20 md:py-24">
-        <div className="mb-10 max-w-sm" data-reveal>
+        <div className="mb-10 max-w-sm">
           <h2 className="text-4xl leading-[1.15] sm:text-5xl">Evenings worth dressing up for</h2>
           <Link to="/dining" className="btn btn-gold mt-8">
             See the Programme
           </Link>
         </div>
-        <dl className="grid divide-y divide-ink-foreground/15 border-t border-ink-foreground/20" data-reveal>
+        <dl className="grid divide-y divide-ink-foreground/15 border-t border-ink-foreground/20">
           {weekly.map((w) => (
             <div key={w.name} className="grid grid-cols-[6rem_1fr] items-baseline gap-6 py-5 sm:grid-cols-[9rem_1fr_auto]">
               <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-gold">{w.day}</dt>
@@ -595,7 +595,7 @@ function Explore() {
   const rail = useRail();
   return (
     <section className="py-20 md:py-24">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-6 px-6" data-reveal>
+      <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-6 px-6">
         <h2 className="text-4xl text-ink sm:text-[2.6rem]">Explore Hotel Harmony Inn</h2>
         <RailArrows rail={rail} />
       </div>
@@ -619,7 +619,7 @@ function Offers() {
     <section className="border-t border-border/70 py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-6 md:grid md:grid-cols-[minmax(0,20rem)_1fr]">
-          <div data-reveal>
+          <div>
             <h2 className="text-4xl leading-[1.15] text-ink sm:text-[2.6rem]">Special Invitations and Offers</h2>
             <p className="mt-5 text-[0.88rem] leading-relaxed text-ink/75">
               Stay for less, linger for more. Our standing invitations help you slow down and make the
@@ -669,13 +669,13 @@ function Journal() {
   return (
     <section className="bg-cream">
       <div className="mx-auto max-w-6xl px-6 py-24 md:py-28">
-        <div className="text-center" data-reveal>
+        <div className="text-center">
           <BookOpen className="mx-auto h-12 w-12 text-gold" strokeWidth={0.8} />
           <h2 className="mt-4 text-4xl text-ink sm:text-[2.6rem]">Diaries &amp; Discoveries</h2>
         </div>
         <div className="mt-14 grid gap-8 md:grid-cols-3">
           {posts.slice(0, 3).map((p) => (
-            <Link key={p.slug} to="/journal/$slug" params={{ slug: p.slug }} className="group block" data-reveal>
+            <Link key={p.slug} to="/journal/$slug" params={{ slug: p.slug }} className="group block">
               <div className="img-zoom aspect-[4/3]">
                 <img src={postImage(p)} alt="" loading="lazy" className="h-full w-full object-cover" />
               </div>
@@ -699,10 +699,10 @@ function Journal() {
 function Faq() {
   return (
     <section className="mx-auto max-w-2xl px-6 py-24 md:py-28">
-      <h2 className="text-center text-4xl text-ink sm:text-[2.6rem]" data-reveal>
+      <h2 className="text-center text-4xl text-ink sm:text-[2.6rem]">
         Useful Information
       </h2>
-      <div className="mt-12 border-t border-border" data-reveal>
+      <div className="mt-12 border-t border-border">
         {faqs.map((f) => (
           <details key={f.q} className="group border-b border-border">
             <summary className="flex cursor-pointer items-center justify-between gap-6 py-5 font-display text-[1.05rem] text-ink/85 transition hover:text-ink">

@@ -77,7 +77,7 @@ function Rooms() {
         </p>
       </PageHero>
 
-      <section className="mx-auto max-w-5xl px-6 py-20 text-center" data-reveal>
+      <section className="mx-auto max-w-5xl px-6 py-20 text-center">
         <h2 className="text-3xl leading-snug text-ink sm:text-4xl">
           From a 280 sq ft twin room for the working traveller to a 560 sq ft suite with its own salon.
         </h2>
@@ -107,7 +107,6 @@ function Rooms() {
                 key={r.name}
                 id={roomSlug(r.name)}
                 className="grid scroll-mt-36 items-center gap-10 md:grid-cols-[1.25fr_1fr]"
-                data-reveal
               >
                 <div className={`grid grid-cols-5 gap-4 ${flip ? "md:order-2" : ""}`}>
                   <div className="img-zoom col-span-3 aspect-[3/4]">
@@ -159,11 +158,11 @@ function Rooms() {
       </div>
 
       <section className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-[1fr_1.6fr]">
-        <div data-reveal>
+        <div>
           <div className="eyebrow">Before you arrive</div>
           <h2 className="mt-3 text-4xl text-ink">Reservation policy</h2>
         </div>
-        <div className="space-y-5 text-ink/75" data-reveal>
+        <div className="space-y-5 text-ink/75">
           {policies.map((p) => (
             <p key={p} className="border-t border-border pt-5 leading-relaxed">
               {p}

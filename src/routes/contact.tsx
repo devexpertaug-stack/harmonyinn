@@ -32,7 +32,7 @@ function Contact() {
     <>
       <PageHero eyebrow="Contact" title="We look forward to welcoming you." image={img.porch} />
       <section className="mx-auto grid max-w-6xl gap-6 px-6 py-20 md:grid-cols-3">
-        <div className={card} data-reveal>
+        <div className={card}>
           <MapPin className="h-7 w-7 text-gold" strokeWidth={1} />
           <div className="eyebrow mt-5">Address</div>
           <div className="mt-3 space-y-1">
@@ -45,7 +45,7 @@ function Contact() {
             Get Directions
           </a>
         </div>
-        <div className={card} data-reveal>
+        <div className={card}>
           <Phone className="h-7 w-7 text-gold" strokeWidth={1} />
           <div className="eyebrow mt-5">Telephone</div>
           <div className="mt-3 space-y-3">
@@ -83,7 +83,7 @@ function Contact() {
             </div>
           </div>
         </div>
-        <div className={card} data-reveal>
+        <div className={card}>
           <Mail className="h-7 w-7 text-gold" strokeWidth={1} />
           <div className="eyebrow mt-5">Email &amp; chat</div>
           <div className="mt-3 space-y-1">

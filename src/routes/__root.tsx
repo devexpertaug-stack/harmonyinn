@@ -11,7 +11,7 @@ import {
 import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { Header, Footer, useReveal } from "../components/site/SiteChrome";
+import { Header, Footer } from "../components/site/SiteChrome";
 import { BookingProvider } from "../components/site/Booking";
 
 function NotFoundComponent() {
@@ -116,7 +116,6 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  useReveal();
 
   return (
     <QueryClientProvider client={queryClient}>

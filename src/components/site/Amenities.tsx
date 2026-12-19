@@ -5,7 +5,7 @@ export function Amenities() {
   return (
     <section className="bg-sand">
       <div className="mx-auto max-w-6xl px-6 py-20">
-        <div className="mx-auto max-w-xl text-center" data-reveal>
+        <div className="mx-auto max-w-xl text-center">
           <div className="eyebrow">Amenities &amp; services</div>
           <h2 className="mt-3 text-4xl text-ink md:text-5xl">Everything for a comfortable stay</h2>
           <p className="mt-4 text-muted-foreground">
@@ -14,7 +14,7 @@ export function Amenities() {
         </div>
         <div className="mt-14 grid gap-10 md:grid-cols-3">
           {amenityGroups.map((g) => (
-            <div key={g.title} data-reveal>
+            <div key={g.title}>
               <h3 className="border-b border-gold pb-3 font-display text-2xl text-ink">{g.title}</h3>
               <ul className="mt-5 space-y-3">
                 {g.items.map((item) => (
