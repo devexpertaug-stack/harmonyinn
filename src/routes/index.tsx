@@ -106,18 +106,18 @@ function Hero() {
 
 /* While a banner is on (heroBanner in lib/hotel.ts), it replaces the video and the
    hotel name: the banner is shown whole, never cropped, and the booking bar sits
-   below it instead of over it, so nothing on the banner is covered. On phones it
-   starts below the header so its headline isn't hidden. */
+   below it instead of over it, so nothing on the banner is covered. The phone
+   banner has extra dark space at the top for the header to sit on. */
 function BannerHero({ banner }: { banner: NonNullable<typeof heroBanner> }) {
   return (
-    <section className="bg-ink pt-[4.5rem] text-ink-foreground sm:pt-0">
+    <section className="bg-ink text-ink-foreground">
       <h1 className="sr-only">Hotel Harmony Inn, Garh Road, Meerut</h1>
       <picture>
         <source media="(min-width: 640px)" srcSet={banner.wide} width={2000} height={1125} />
         <img
           src={banner.tall}
           width={1200}
-          height={1500}
+          height={1725}
           alt={banner.alt}
           fetchPriority="high"
           className="block h-auto w-full"
@@ -699,7 +699,7 @@ function Offers() {
   const rail = useRail();
   const { openBooking } = useBooking();
   return (
-    <section className="border-t border-border/70 py-20 md:py-24">
+    <section className="overflow-hidden border-t border-border/70 py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-6 md:grid md:grid-cols-[minmax(0,20rem)_1fr]">
           <div>
@@ -716,8 +716,10 @@ function Offers() {
           <div
             ref={rail.ref}
             onScroll={rail.update}
-            className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth"
+            className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth md:-mr-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] md:pr-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]"
           >
+            {/* On wider screens the cards run on to the edge of the screen instead of
+                stopping at the edge of the centre column. */}
             {offers.map((o) => (
               <article key={o.title} className="flex w-[78vw] shrink-0 snap-start flex-col sm:w-[20rem]">
                 <h3 className="text-xl text-ink">{o.title}</h3>
