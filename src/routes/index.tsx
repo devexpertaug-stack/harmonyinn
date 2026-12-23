@@ -114,16 +114,20 @@ function BannerHero({ banner }: { banner: NonNullable<typeof heroBanner> }) {
       <h1 className="sr-only">Hotel Harmony Inn, Garh Road, Meerut</h1>
       <picture>
         <source media="(min-width: 640px)" srcSet={banner.wide} width={2000} height={1125} />
+        {/* Computers: the banner is sized so it and the booking bar fit on one screen,
+            with its side edges faded into the page. */}
         <img
           src={banner.tall}
           width={916}
           height={1717}
           alt={banner.alt}
           fetchPriority="high"
-          className="block h-auto w-full"
+          className="block h-auto w-full sm:mx-auto sm:max-h-[calc(100svh-8.5rem)] sm:w-auto sm:max-w-full sm:[mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]"
         />
       </picture>
-      <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-8">
+      {/* Phones: the booking bar sits on the banner's empty floor, just below its last
+          line of text (which ends ~79% of the way down the phone artwork). */}
+      <div className="relative z-10 mx-auto -mt-[calc(35.6vw+1.25rem)] max-w-7xl px-4 py-5 sm:mt-0 sm:px-6 sm:py-6">
         <BookingBar rounded="rounded-2xl" />
       </div>
     </section>
