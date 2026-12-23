@@ -36,16 +36,25 @@ function Post() {
   const cta = post.category === "Weddings" ? "event" : "room";
   return (
     <article>
-      <header className="bg-ink pt-40 text-ink-foreground">
-        <div className="mx-auto grid max-w-7xl grid-cols-12 gap-6 px-6 pb-16">
+      <header className="bg-ink pt-28 text-ink-foreground sm:pt-40">
+        <div className="mx-auto grid max-w-7xl grid-cols-12 gap-6 px-6 pb-8 sm:pb-16">
           <div className="col-span-12 md:col-span-9">
             <Link to="/journal" className="eyebrow hover:text-ink-foreground">Blog · {post.category}</Link>
             <h1 className="mt-6 text-4xl leading-[1.05] sm:text-6xl md:text-7xl">{post.title}</h1>
           </div>
         </div>
-        <div className="mx-auto max-w-7xl px-6"><img src={postImage(post)} alt="" className="aspect-[21/9] w-full translate-y-16 object-cover" /></div>
+        {/* The hotel photos are tall, so phones get a tall frame that shows the whole
+            subject, and wider screens a wide one cropped at the post's chosen point. */}
+        <div className="mx-auto max-w-7xl px-6">
+          <img
+            src={postImage(post)}
+            alt=""
+            style={{ objectPosition: post.imagePosition ?? "center" }}
+            className="aspect-[4/5] w-full translate-y-12 object-cover sm:aspect-[16/9] sm:translate-y-16 lg:aspect-[21/9]"
+          />
+        </div>
       </header>
-      <div className="mx-auto grid max-w-7xl grid-cols-12 gap-6 px-6 pb-24 pt-36">
+      <div className="mx-auto grid max-w-7xl grid-cols-12 gap-6 px-6 pb-24 pt-24 sm:pt-36">
         <aside className="col-span-12 md:col-span-3">
           <div className="md:sticky md:top-32">
             <div className="eyebrow">Hotel Harmony Inn</div>

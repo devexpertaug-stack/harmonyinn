@@ -2,12 +2,14 @@ import { img } from "./hotel";
 
 type Img = keyof typeof img;
 // Body blocks: "h" a heading, "p" a paragraph, "map" a link to the place on Google Maps.
-export type Post = { slug: string; image: Img; category: string; title: string; excerpt: string; body: ["h" | "p" | "map", string][] };
+// imagePosition: which part of the photo to keep when a wide screen crops it (CSS object-position).
+export type Post = { slug: string; image: Img; imagePosition?: string; category: string; title: string; excerpt: string; body: ["h" | "p" | "map", string][] };
 
 export const posts: Post[] = [
  {
   "slug": "places-to-visit-in-meerut",
   "image": "facade",
+  "imagePosition": "center 28%",
   "category": "Explore",
   "title": "Places to Visit in & Around Meerut",
   "excerpt": "Ancient Jain temples, a church that saw 1857 begin, a basilica built by a begum and much-loved shrines. Six places worth the drive from Hotel Harmony Inn.",
