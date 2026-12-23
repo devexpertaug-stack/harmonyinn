@@ -107,7 +107,7 @@ function Hero() {
 /* While a banner is on (heroBanner in lib/hotel.ts), it replaces the video and the
    hotel name: the banner is shown whole, never cropped, and the booking bar sits
    below it instead of over it, so nothing on the banner is covered. The phone
-   banner has extra dark space at the top for the header to sit on. */
+   banner has dark space at the top for the header to sit on. */
 function BannerHero({ banner }: { banner: NonNullable<typeof heroBanner> }) {
   return (
     <section className="bg-ink text-ink-foreground">
@@ -116,8 +116,8 @@ function BannerHero({ banner }: { banner: NonNullable<typeof heroBanner> }) {
         <source media="(min-width: 640px)" srcSet={banner.wide} width={2000} height={1125} />
         <img
           src={banner.tall}
-          width={1200}
-          height={1725}
+          width={916}
+          height={1717}
           alt={banner.alt}
           fetchPriority="high"
           className="block h-auto w-full"
