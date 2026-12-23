@@ -6,12 +6,15 @@ import {
   BookOpen,
   Car,
   Coffee,
+  Dumbbell,
   Gem,
   Instagram,
   Landmark,
   MapPin,
   Music,
   Plus,
+  Scissors,
+  ShoppingBag,
   Users,
 } from "lucide-react";
 import { useBooking, today, addDays } from "@/components/site/Booking";
@@ -32,6 +35,8 @@ import {
   offers,
   faqs,
   gallery,
+  heroBanner,
+  nearby,
 } from "@/lib/hotel";
 
 export const Route = createFileRoute("/")({
@@ -52,7 +57,18 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const icons = { landmark: Landmark, gem: Gem, coffee: Coffee, car: Car, music: Music, users: Users, "map-pin": MapPin };
+const icons = {
+  landmark: Landmark,
+  gem: Gem,
+  coffee: Coffee,
+  car: Car,
+  music: Music,
+  users: Users,
+  "map-pin": MapPin,
+  scissors: Scissors,
+  dumbbell: Dumbbell,
+  "shopping-bag": ShoppingBag,
+};
 const readTime = (p: (typeof posts)[number]) =>
   Math.max(2, Math.round(p.body.reduce((n, [, s]) => n + s.split(/\s+/).length, 0) / 220));
 
@@ -71,6 +87,7 @@ function Home() {
       <Reviews />
       <Evenings />
       <Explore />
+      <Nearby />
       <Offers />
       <Journal />
       <Faq />
@@ -84,20 +101,36 @@ function Home() {
    italic line, and the ivory booking bar along the bottom edge. */
 
 function Hero() {
-  const { openBooking } = useBooking();
-  const [ci, setCi] = useState("");
-  const [co, setCo] = useState("");
-  const [guests, setGuests] = useState(2);
+  return heroBanner ? <BannerHero banner={heroBanner} /> : <VideoHero />;
+}
 
-  useEffect(() => {
-    setCi(today());
-    setCo(addDays(today(), 1));
-  }, []);
+/* While a banner is on (heroBanner in lib/hotel.ts), it replaces the video and the
+   hotel name: the banner is shown whole, never cropped, and the booking bar sits
+   below it instead of over it, so nothing on the banner is covered. On phones it
+   starts below the header so its headline isn't hidden. */
+function BannerHero({ banner }: { banner: NonNullable<typeof heroBanner> }) {
+  return (
+    <section className="bg-ink pt-[4.5rem] text-ink-foreground sm:pt-0">
+      <h1 className="sr-only">Hotel Harmony Inn, Garh Road, Meerut</h1>
+      <picture>
+        <source media="(min-width: 640px)" srcSet={banner.wide} width={2000} height={1125} />
+        <img
+          src={banner.tall}
+          width={1200}
+          height={1500}
+          alt={banner.alt}
+          fetchPriority="high"
+          className="block h-auto w-full"
+        />
+      </picture>
+      <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-8">
+        <BookingBar rounded="rounded-2xl" />
+      </div>
+    </section>
+  );
+}
 
-  const cell = "block min-w-0 border-r border-border px-3 py-3.5 text-left transition hover:bg-secondary sm:px-6 sm:py-5";
-  const label = "block truncate text-[0.6rem] uppercase tracking-[0.25em] text-muted-foreground";
-  const input = "num mt-1 w-full min-w-0 bg-transparent text-[0.9rem] text-foreground outline-none sm:text-lg";
-
+function VideoHero() {
   return (
     <section className="grain relative h-[95svh] min-h-[640px] overflow-hidden bg-ink text-ink-foreground sm:h-[100svh] sm:min-h-[680px]">
       {/* Video plays on all screen sizes. On phones it fills only the area above the booking
@@ -125,55 +158,75 @@ function Hero() {
       {/* Booking bar */}
       <div className="absolute inset-x-0 bottom-0">
         <div className="mx-auto max-w-7xl px-0 sm:px-6 sm:pb-6">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              openBooking("room", undefined, { checkIn: ci, checkOut: co, guests });
-            }}
-            className="grid grid-cols-2 overflow-hidden rounded-t-2xl bg-ivory text-foreground shadow-2xl sm:rounded-2xl md:grid-cols-[1fr_1fr_1fr_auto]"
-          >
-            <label className={cell}>
-              <span className={label}>Check-in</span>
-              <input
-                type="date" lang="en-IN"
-                value={ci}
-                min={today()}
-                onChange={(e) => {
-                  setCi(e.target.value);
-                  if (co <= e.target.value) setCo(addDays(e.target.value, 1));
-                }}
-                className={input}
-                aria-label="Check-in date"
-              />
-            </label>
-            <label className={`${cell} border-r-0 md:border-r`}>
-              <span className={label}>Check-out</span>
-              <input
-                type="date" lang="en-IN"
-                value={co}
-                min={ci ? addDays(ci, 1) : undefined}
-                onChange={(e) => setCo(e.target.value)}
-                className={input}
-                aria-label="Check-out date"
-              />
-            </label>
-            <label className={`${cell} col-span-2 border-t md:col-span-1 md:border-t-0`}>
-              <span className={label}>Guests</span>
-              <select value={guests} onChange={(e) => setGuests(+e.target.value)} className={input} aria-label="Guests">
-                {[1, 2, 3, 4, 5, 6].map((n) => (
-                  <option key={n} value={n}>
-                    {n} {n === 1 ? "Adult" : "Adults"}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button type="submit" className="btn btn-gold col-span-2 m-3 !py-4 md:col-span-1 md:!px-10">
-              Check availability
-            </button>
-          </form>
+          <BookingBar rounded="rounded-t-2xl sm:rounded-2xl" />
         </div>
       </div>
     </section>
+  );
+}
+
+function BookingBar({ rounded }: { rounded: string }) {
+  const { openBooking } = useBooking();
+  const [ci, setCi] = useState("");
+  const [co, setCo] = useState("");
+  const [guests, setGuests] = useState(2);
+
+  useEffect(() => {
+    setCi(today());
+    setCo(addDays(today(), 1));
+  }, []);
+
+  const cell = "block min-w-0 border-r border-border px-3 py-3.5 text-left transition hover:bg-secondary sm:px-6 sm:py-5";
+  const label = "block truncate text-[0.6rem] uppercase tracking-[0.25em] text-muted-foreground";
+  const input = "num mt-1 w-full min-w-0 bg-transparent text-[0.9rem] text-foreground outline-none sm:text-lg";
+
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        openBooking("room", undefined, { checkIn: ci, checkOut: co, guests });
+      }}
+      className={`grid grid-cols-2 overflow-hidden ${rounded} bg-ivory text-foreground shadow-2xl md:grid-cols-[1fr_1fr_1fr_auto]`}
+    >
+      <label className={cell}>
+        <span className={label}>Check-in</span>
+        <input
+          type="date" lang="en-IN"
+          value={ci}
+          min={today()}
+          onChange={(e) => {
+            setCi(e.target.value);
+            if (co <= e.target.value) setCo(addDays(e.target.value, 1));
+          }}
+          className={input}
+          aria-label="Check-in date"
+        />
+      </label>
+      <label className={`${cell} border-r-0 md:border-r`}>
+        <span className={label}>Check-out</span>
+        <input
+          type="date" lang="en-IN"
+          value={co}
+          min={ci ? addDays(ci, 1) : undefined}
+          onChange={(e) => setCo(e.target.value)}
+          className={input}
+          aria-label="Check-out date"
+        />
+      </label>
+      <label className={`${cell} col-span-2 border-t md:col-span-1 md:border-t-0`}>
+        <span className={label}>Guests</span>
+        <select value={guests} onChange={(e) => setGuests(+e.target.value)} className={input} aria-label="Guests">
+          {[1, 2, 3, 4, 5, 6].map((n) => (
+            <option key={n} value={n}>
+              {n} {n === 1 ? "Adult" : "Adults"}
+            </option>
+          ))}
+        </select>
+      </label>
+      <button type="submit" className="btn btn-gold col-span-2 m-3 !py-4 md:col-span-1 md:!px-10">
+        Check availability
+      </button>
+    </form>
   );
 }
 
@@ -607,6 +660,36 @@ function Explore() {
         {spaces.map((s, i) => (
           <ExploreCard key={`${s.name}-${i}`} s={s} />
         ))}
+      </div>
+    </section>
+  );
+}
+
+/* --------------------------------- Nearby --------------------------------- */
+
+function Nearby() {
+  return (
+    <section className="bg-sand">
+      <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
+        <div className="text-center">
+          <div className="text-[0.7rem] font-medium uppercase tracking-[0.22em] text-ink/70">Around the hotel</div>
+          <h2 className="mt-4 text-4xl text-ink sm:text-[2.6rem]">Everything you need, close by</h2>
+          <p className="mx-auto mt-4 max-w-xl text-ink/70">
+            A few favourites just around Hotel Harmony Inn. Ask at the front desk and we'll point the way.
+          </p>
+        </div>
+        <ul className="mt-12 grid gap-5 md:grid-cols-3">
+          {nearby.map((n) => {
+            const Icon = icons[n.icon];
+            return (
+              <li key={n.name} className="flex flex-col items-center bg-ivory px-7 py-10 text-center">
+                <Icon className="h-11 w-11 text-gold" strokeWidth={0.9} />
+                <h3 className="mt-5 text-2xl text-ink">{n.name}</h3>
+                <p className="mt-3 text-[0.92rem] leading-relaxed text-ink/70">{n.text}</p>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

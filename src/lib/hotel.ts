@@ -42,6 +42,8 @@ import ivory2 from "@/assets/photos/ivory2.jpg";
 import bluebell from "@/assets/photos/bluebell.jpg";
 import bluebell2 from "@/assets/photos/bluebell2.jpg";
 import conference from "@/assets/photos/conference.jpg";
+import newYearWide from "@/assets/banners/new-year-2027-wide.webp";
+import newYearTall from "@/assets/banners/new-year-2027-tall.webp";
 
 export const img = {
   facade,
@@ -273,6 +275,34 @@ export const videos = {
   evenings: { src: "/videos/evenings.mp4", poster: dining2 },
   celebrations: { src: "/videos/celebrations.mp4", poster: royalcasa },
 };
+
+/** A banner shown at the top of the homepage in place of the hero video.
+ *  `wide` is for tablets and computers, `tall` for phones.
+ *  Set to null to bring the video back. */
+export const heroBanner: { wide: string; tall: string; alt: string } | null = {
+  wide: newYearWide,
+  tall: newYearTall,
+  alt: "New Year 2027 Party at Hotel Harmony Inn, 31st December, Thursday, 8:00 PM onwards. Performing live: Bollyfusion Band, live DJ and artists. Hotel Harmony Inn, Garh Road, Meerut. T&C apply.",
+};
+
+/** Useful places a short walk or drive from the hotel, shown on the homepage. */
+export const nearby = [
+  {
+    icon: "scissors",
+    name: "Looks Salon",
+    text: "Hair, grooming and beauty close by, for a fresh look before a wedding, a party or a big meeting.",
+  },
+  {
+    icon: "dumbbell",
+    name: "Pulse Gym",
+    text: "A full gym nearby, so you can keep up your workout while you stay with us.",
+  },
+  {
+    icon: "shopping-bag",
+    name: "Central Market",
+    text: "The local market for everything you might need: clothes, shoes, daily essentials and street food.",
+  },
+] as const;
 
 /** What makes the hotel special, shown as an icon row on the homepage. */
 export const highlights = [
