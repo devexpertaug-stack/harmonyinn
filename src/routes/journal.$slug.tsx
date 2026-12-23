@@ -56,6 +56,11 @@ function Post() {
         <div className="col-span-12 max-w-2xl md:col-span-8 md:col-start-5">
           {post.body.map(([t, s], i) =>
             t === "h" ? <h2 key={i} className="mt-12 text-3xl text-ink">{s}</h2>
+            : t === "map" ? (
+              <a key={i} href={s} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 border-b border-gold pb-1 text-sm font-medium uppercase tracking-[0.18em] text-ink transition hover:text-gold">
+                Open in Google Maps <span aria-hidden="true">↗</span>
+              </a>
+            )
             : <p key={i} className={`mt-5 text-lg leading-relaxed ${i === 0 ? "font-display text-2xl leading-snug first-letter:float-left first-letter:mr-3 first-letter:text-7xl first-letter:leading-[0.8] first-letter:text-gold text-ink" : "text-ink/80"}`}>{s}</p>,
           )}
         </div>

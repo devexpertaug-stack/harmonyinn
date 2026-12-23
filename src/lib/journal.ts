@@ -1,9 +1,103 @@
 import { img } from "./hotel";
 
 type Img = keyof typeof img;
-export type Post = { slug: string; image: Img; category: string; title: string; excerpt: string; body: ["h" | "p", string][] };
+// Body blocks: "h" a heading, "p" a paragraph, "map" a link to the place on Google Maps.
+export type Post = { slug: string; image: Img; category: string; title: string; excerpt: string; body: ["h" | "p" | "map", string][] };
 
 export const posts: Post[] = [
+ {
+  "slug": "places-to-visit-in-meerut",
+  "image": "facade",
+  "category": "Explore",
+  "title": "Places to Visit in & Around Meerut",
+  "excerpt": "Ancient Jain temples, a church that saw 1857 begin, a basilica built by a begum and much-loved shrines. Six places worth the drive from Hotel Harmony Inn.",
+  "body": [
+   [
+    "p",
+    "Meerut is often a stop on the way to somewhere else, but the city and the country around it hold some of the most storied places of worship in western Uttar Pradesh. Here are six that our guests ask about most, from a short drive across the Cantonment to an easy day trip. Ask at the front desk and we'll help you plan the route and arrange a car."
+   ],
+   [
+    "h",
+    "1. Hastinapur: Digambar Jain Mandir & Jambudweep"
+   ],
+   [
+    "p",
+    "About 40 km from the hotel, Hastinapur is remembered as the capital of the Kauravas in the Mahabharata and is one of the most sacred places in the Jain faith. Its Digambar Jain temples are calm, white and beautifully kept, and the Jambudweep complex is unlike anything else nearby: a vast model of the Jain picture of the universe, with the tall Sumeru Parvat tower at its centre, set among lakes and gardens. Give it at least half a day."
+   ],
+   [
+    "map",
+    "https://share.google/ApsYUsOPcfx6pW2om"
+   ],
+   [
+    "h",
+    "2. Kali Paltan Mandir, Meerut Cantt"
+   ],
+   [
+    "p",
+    "The Augharnath temple, known to everyone as Kali Paltan Mandir, is a Shiva temple in the heart of the Cantonment. It takes its name from the 'Kali Paltan', the Indian regiments stationed nearby, and it is closely linked with the uprising of 1857, which began in Meerut. Today it is one of the city's best-loved temples, busiest on Mondays and through the month of Sawan."
+   ],
+   [
+    "map",
+    "https://share.google/YUx3AetFJeb8tyuyD"
+   ],
+   [
+    "h",
+    "3. Sheeshe Wala Gurudwara, Meerut Cantt"
+   ],
+   [
+    "p",
+    "A peaceful Sikh gurudwara in the Cantonment, known across the city as Sheeshe Wala Gurudwara. Everyone is welcome: cover your head, leave your shoes at the entrance and stay for the langar, the free community meal served to all who visit. Early mornings and evenings, during the kirtan, are especially lovely."
+   ],
+   [
+    "map",
+    "https://www.google.com/search?sca_esv=0b04c3decb545b47&hl=en-GB&gl=in&output=search&kgmid=%2Fg%2F11bw3d01dn&q=Sheeshe%20wala%20Gurudwara&shndl=30&source=sh%2Fx%2Floc%2Fact%2Fm1%2F4&kgs=6d31a7a9fb90662a"
+   ],
+   [
+    "h",
+    "4. St. John's Church, Meerut Cantt"
+   ],
+   [
+    "p",
+    "Completed in the early 1820s, St. John's is one of the oldest churches in north India. Its tall white spire, old pews and quiet churchyard are a window into the Cantonment's colonial past, and the church has its own place in the story of 1857. It is especially beautiful at Christmas, when the services and carols draw people from all over the city."
+   ],
+   [
+    "map",
+    "https://share.google/RIowJNwLnfY5aJdMg"
+   ],
+   [
+    "h",
+    "5. Basilica of Our Lady of Graces, Sardhana"
+   ],
+   [
+    "p",
+    "Around 25 km away in Sardhana, this grand church was built by Begum Samru, the remarkable ruler of the Sardhana principality, and completed in 1822. With its tall columns, twin domes and marble altar, it is one of the most striking churches in the country and was raised to the rank of a minor basilica in 1961. Pilgrims gather here in large numbers for its annual feast in November."
+   ],
+   [
+    "map",
+    "https://share.google/RicSh2rc4g7dWaNj7"
+   ],
+   [
+    "h",
+    "6. Mansa Devi Mandir, Meerut"
+   ],
+   [
+    "p",
+    "A much-loved temple of Goddess Mansa Devi, where devotees come to pray for their wishes to be fulfilled. It is at its liveliest during Navratri, when the temple is decorated and the evening aarti fills the air. Go early in the day if you'd like a quieter darshan."
+   ],
+   [
+    "map",
+    "https://share.google/kzGNviflrex3JaCtw"
+   ],
+   [
+    "h",
+    "Make Hotel Harmony Inn your base"
+   ],
+   [
+    "p",
+    "On Main Garh Road, Hotel Harmony Inn puts the Cantonment's temples, church and gurudwara a short drive away, with Hastinapur and Sardhana an easy day out. Come back to a comfortable room, dinner at Melting Pot and a drink at Barrel. Our team is always happy to suggest the best time to visit and to arrange a car for the day."
+   ]
+  ]
+ },
  {
   "slug": "staycation-in-meerut",
   "image": "lobby",
